@@ -4,68 +4,133 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Panel — CSE Rocks</title>
+  <title>CSE Rocks — Admin Control Center</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/home.css">
   <style>
-    .admin-lock-box {
-      max-width: 400px;
-      margin: 12px auto;
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 18px;
-      padding: 20px;
-      text-align: center;
+    .adm-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 58%, #0284c7 140%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.16);
     }
-    .admin-tabs {
+    .adm-banner__eyebrow {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin: 0 0 4px 0;
+    }
+    .adm-banner__title { margin: 0 0 4px 0; font-size: 1.4rem; font-weight: 800; }
+    .adm-banner__sub { margin: 0; font-size: 0.84rem; color: #cbd5e1; }
+    .adm-lock-card {
+      max-width: 420px;
+      margin: 18px auto;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
+    }
+    .adm-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 720px) { .adm-stats { grid-template-columns: repeat(2, 1fr); } }
+    .adm-stat-card {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .adm-stat-num { display: block; font-size: 1.35rem; font-weight: 800; color: #0f172a; }
+    .adm-stat-lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; }
+    .adm-tabs {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid #f1f5f9;
     }
-    .admin-tab-btn {
+    .adm-tab-btn {
       border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
+      background: #ffffff;
       color: #334155;
-      padding: 8px 16px;
+      padding: 9px 16px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 800;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .admin-tab-btn.is-active {
+    .adm-tab-btn.is-active {
       background: #0f172a;
       color: #ffffff;
       border-color: #0f172a;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
     }
-    .admin-form {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .adm-workspace {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .adm-workspace { grid-template-columns: 1fr; } }
+    .adm-box {
       background: #f8fafc;
       border: 1.5px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 20px;
+      border-radius: 20px;
+      padding: 18px;
     }
-    .admin-input,
-    .admin-select,
-    .admin-textarea {
+    .adm-box h3 { margin: 0 0 14px 0; font-size: 1.02rem; font-weight: 800; color: #0f172a; }
+    .adm-form { display: flex; flex-direction: column; gap: 11px; }
+    .adm-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .adm-row-2 { grid-template-columns: 1fr; } }
+    .adm-input,
+    .adm-select,
+    .adm-textarea {
       width: 100%;
       padding: 11px 13px;
       border: 1.5px solid #cbd5e1;
       border-radius: 12px;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       background: #ffffff;
       color: #0f172a;
       box-sizing: border-box;
     }
-    .admin-submit-btn {
-      background: #0284c7;
+    .adm-input:focus,
+    .adm-select:focus,
+    .adm-textarea:focus {
+      outline: none;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+    .adm-check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+    }
+    .adm-btn-primary {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
       color: #ffffff;
       border: none;
       padding: 12px 16px;
@@ -74,39 +139,56 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .admin-item-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .admin-item-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 15px;
-      border-radius: 14px;
-      background: #ffffff;
-      border: 1.5px solid #e2e8f0;
-    }
-    .admin-del-btn {
-      background: #fee2e2;
-      color: #b91c1c;
-      border: 1px solid #fca5a5;
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .admin-status-msg {
-      margin-bottom: 14px;
+    .adm-btn-secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
       padding: 10px 14px;
       border-radius: 12px;
       font-size: 0.84rem;
       font-weight: 700;
+      cursor: pointer;
+    }
+    .adm-list { display: flex; flex-direction: column; gap: 10px; }
+    .adm-item {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .adm-item.is-urgent { border-color: #fda4af; background: #fff1f2; }
+    .adm-item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .adm-edit-btn {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .adm-del-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .adm-toast {
       display: none;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
     }
   </style>
 </head>
@@ -118,29 +200,50 @@
     <a href="../index.html" class="hub-back-btn" style="text-decoration: none;">← Back to Home</a>
 
     <div class="hub-panel">
-      <h2>🛠️ CSE Rocks Mobile Admin Panel</h2>
+      <div class="adm-banner">
+        <div>
+          <p class="adm-banner__eyebrow">Mobile &amp; Desktop Control Center</p>
+          <h1 class="adm-banner__title">CSE Rocks Admin Panel</h1>
+          <p class="adm-banner__sub">রানিং বার, Notification, Home Work, Notes ও Class Routine লাইভ পরিচালনা করুন</p>
+        </div>
+        <button type="button" id="logoutAdminBtn" class="adm-btn-secondary" style="display:none;" onclick="lockAdmin()">Lock Panel 🔒</button>
+      </div>
 
-      <div id="adminStatusMsg" class="admin-status-msg"></div>
+      <div id="adminToast" class="adm-toast"></div>
 
-      <!-- PIN Lock Screen -->
-      <div id="adminLockView" class="admin-lock-box">
-        <h3 style="margin: 0 0 8px 0; color: #0f172a;">Admin PIN দিয়ে আনলক করো</h3>
-        <p style="margin: 0 0 14px 0; font-size: 0.83rem; color: #64748b;">ডিফল্ট PIN: 2626 (চাইলে supabase-config.js থেকে বদলাতে পারো)</p>
-        <input type="password" id="adminPinInput" class="admin-input" placeholder="Enter PIN" style="margin-bottom: 10px; text-align: center;">
-        <button type="button" class="admin-submit-btn" style="width: 100%;" onclick="unlockAdminPanel()">Unlock Panel</button>
+      <!-- PIN Lock View -->
+      <div id="adminLockView" class="adm-lock-card">
+        <div style="font-size: 2rem; margin-bottom: 8px;">🔐</div>
+        <h2 style="margin: 0 0 6px 0; font-size: 1.2rem; color: #0f172a;">Admin Authentication</h2>
+        <p style="margin: 0 0 16px 0; font-size: 0.84rem; color: #64748b;">কন্ট্রোল প্যানেলে প্রবেশ করতে Admin PIN দিন</p>
+        <input type="password" id="adminPinInput" class="adm-input" placeholder="Enter PIN" style="text-align: center; font-size: 1.05rem; letter-spacing: 0.2em; margin-bottom: 12px;"
+          onkeydown="if(event.key==='Enter') unlockAdmin()">
+        <button type="button" class="adm-btn-primary" style="width: 100%;" onclick="unlockAdmin()">Unlock Admin Panel 🚀</button>
       </div>
 
       <!-- Main Admin Dashboard -->
       <div id="adminMainView" style="display: none;">
-        <div class="admin-tabs">
-          <button type="button" class="admin-tab-btn is-active" id="tabBtnNotice" onclick="switchAdminTab('notices')">Notices</button>
-          <button type="button" class="admin-tab-btn" id="tabBtnHomework" onclick="switchAdminTab('homework')">Home Work</button>
-          <button type="button" class="admin-tab-btn" id="tabBtnNotes" onclick="switchAdminTab('notes')">Notes</button>
+        <div class="adm-stats">
+          <div class="adm-stat-card"><span class="adm-stat-num" id="statNotices">0</span><span class="adm-stat-lbl">Live Notices</span></div>
+          <div class="adm-stat-card"><span class="adm-stat-num" id="statHw">0</span><span class="adm-stat-lbl">Home Work</span></div>
+          <div class="adm-stat-card"><span class="adm-stat-num" id="statNotes">0</span><span class="adm-stat-lbl">Class Notes</span></div>
+          <div class="adm-stat-card"><span class="adm-stat-num" id="statRoutine">0</span><span class="adm-stat-lbl">Routine Slots</span></div>
         </div>
 
-        <div id="adminFormArea"></div>
-        <h3 style="margin: 0 0 10px 0; font-size: 0.98rem; color: #0f172a;">Live Database Items</h3>
-        <div id="adminListArea" class="admin-item-list"></div>
+        <div class="adm-tabs">
+          <button type="button" class="adm-tab-btn is-active" data-tab="notices" onclick="switchTab('notices')">🔔 Notices &amp; Ticker</button>
+          <button type="button" class="adm-tab-btn" data-tab="homework" onclick="switchTab('homework')">📌 Home Work</button>
+          <button type="button" class="adm-tab-btn" data-tab="notes" onclick="switchTab('notes')">📝 Notes</button>
+          <button type="button" class="adm-tab-btn" data-tab="routine_slots" onclick="switchTab('routine_slots')">📅 Class Routine</button>
+        </div>
+
+        <div class="adm-workspace">
+          <div class="adm-box" id="admFormCard"></div>
+          <div class="adm-box">
+            <h3 id="admListTitle">Live Database Records</h3>
+            <div class="adm-list" id="admRecordsList"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -148,191 +251,306 @@
   <script src="../js/shared-header.js"></script>
   <script src="../js/supabase-config.js"></script>
   <script>
-    let currentTab = "notices";
+    const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"];
+    let activeTab = "notices";
+    let cachedRows = [];
+    let editingId = null;
 
-    function showStatus(text, isError = false) {
-      const el = document.getElementById("adminStatusMsg");
+    function toast(msg, isErr = false) {
+      const el = document.getElementById("adminToast");
       el.style.display = "block";
-      el.style.background = isError ? "#fef2f2" : "#ecfdf5";
-      el.style.color = isError ? "#b91c1c" : "#047857";
-      el.style.border = isError ? "1px solid #fca5a5" : "1px solid #a7f3d0";
-      el.textContent = text;
+      el.style.background = isErr ? "#fef2f2" : "#ecfdf5";
+      el.style.color = isErr ? "#b91c1c" : "#047857";
+      el.style.border = isErr ? "1px solid #fca5a5" : "1px solid #a7f3d0";
+      el.textContent = msg;
     }
 
-    function unlockAdminPanel() {
-      const pin = document.getElementById("adminPinInput").value.trim();
-      if (pin !== CSE_SUPABASE_CONFIG.adminPin) {
-        showStatus("ভুল PIN দিয়েছো! আবার চেষ্টা করো।", true);
+    function unlockAdmin() {
+      const val = document.getElementById("adminPinInput").value.trim();
+      if (val !== CSE_SUPABASE_CONFIG.adminPin) {
+        toast("ভুল PIN দিয়েছো! আবার চেষ্টা করো।", true);
         return;
       }
       sessionStorage.setItem("cse_rocks_admin_ok", "1");
+      showDashboard();
+    }
+
+    function lockAdmin() {
+      sessionStorage.removeItem("cse_rocks_admin_ok");
+      location.reload();
+    }
+
+    function showDashboard() {
       document.getElementById("adminLockView").style.display = "none";
       document.getElementById("adminMainView").style.display = "block";
-      if (!isSupabaseConfigured()) {
-        showStatus("সতর্কতা: js/supabase-config.js ফাইলে তোমার Supabase URL ও Anon Key বসাও।", true);
-      }
-      renderAdminForm();
-      loadAdminItems();
+      document.getElementById("logoutAdminBtn").style.display = "inline-block";
+      refreshCounts();
+      switchTab("notices");
     }
 
-    function switchAdminTab(tab) {
-      currentTab = tab;
-      document.getElementById("tabBtnNotice").classList.toggle("is-active", tab === "notices");
-      document.getElementById("tabBtnHomework").classList.toggle("is-active", tab === "homework");
-      document.getElementById("tabBtnNotes").classList.toggle("is-active", tab === "notes");
-      renderAdminForm();
-      loadAdminItems();
+    async function refreshCounts() {
+      try {
+        const [n, h, nt, r] = await Promise.all([
+          sbSelect("notices").catch(() => []),
+          sbSelect("homework").catch(() => []),
+          sbSelect("notes").catch(() => []),
+          sbSelect("routine_slots").catch(() => [])
+        ]);
+        document.getElementById("statNotices").textContent = (n || []).length;
+        document.getElementById("statHw").textContent = (h || []).length;
+        document.getElementById("statNotes").textContent = (nt || []).length;
+        document.getElementById("statRoutine").textContent = (r || []).length;
+      } catch (_) {}
     }
 
-    function renderAdminForm() {
-      const area = document.getElementById("adminFormArea");
-      if (currentTab === "notices") {
-        area.innerHTML = `
-          <form class="admin-form" onsubmit="submitNotice(event)">
-            <strong>নতুন নোটিশ যুক্ত করো</strong>
-            <input type="text" id="nTitle" class="admin-input" placeholder="নোটিশের শিরোনাম (যেমন: ফর্ম ফিলাপের জরুরি নোটিশ)" required>
-            <input type="text" id="nDeadline" class="admin-input" placeholder="লাস্ট ডেট (যেমন: ১০ ডিসেম্বর)" required>
-            <textarea id="nBody" rows="3" class="admin-textarea" placeholder="বিস্তারিত তথ্য (যেমন: ৬ তলার ডকুমেন্টস থেকে ফরম সংগ্রহ করতে হবে)..." required></textarea>
-            <label style="font-size: 0.84rem; font-weight: 700; color: #334155;">
-              <input type="checkbox" id="nUrgent" checked> Urgent Notice হিসেবে দেখাও
-            </label>
-            <button type="submit" class="admin-submit-btn">Publish Notice</button>
+    function switchTab(tab) {
+      activeTab = tab;
+      editingId = null;
+      document.querySelectorAll(".adm-tab-btn").forEach(b => {
+        b.classList.toggle("is-active", b.dataset.tab === tab);
+      });
+      renderForm();
+      loadRecords();
+    }
+
+    function timeToMins(tStr) {
+      const [hh, mm] = tStr.split(":").map(Number);
+      return hh * 60 + mm;
+    }
+
+    function format12h(tStr) {
+      let [hh, mm] = tStr.split(":").map(Number);
+      const ampm = hh >= 12 ? "PM" : "AM";
+      hh = hh % 12 || 12;
+      return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")} ${ampm}`;
+    }
+
+    function renderForm(row = null) {
+      const card = document.getElementById("admFormCard");
+      const isEdit = Boolean(row);
+
+      if (activeTab === "notices") {
+        card.innerHTML = `
+          <h3>${isEdit ? "✏️ নোটিশ এডিট করো" : "➕ নতুন নোটিশ যুক্ত করো"}</h3>
+          <form class="adm-form" onsubmit="saveNotice(event)">
+            <input type="text" id="fNoticeTitle" class="adm-input" placeholder="নোটিশের শিরোনাম (যেমন: ফর্ম ফিলাপের জরুরি নোটিশ)" value="${row ? row.title : ""}" required>
+            <input type="text" id="fNoticeDeadline" class="adm-input" placeholder="লাস্ট ডেট (যেমন: ১০ ডিসেম্বর)" value="${row ? (row.deadline || "") : ""}">
+            <textarea id="fNoticeBody" rows="3" class="adm-textarea" placeholder="বিস্তারিত বিবরণ লিখুন..." required>${row ? row.body : ""}</textarea>
+            <div class="adm-check-row">
+              <label><input type="checkbox" id="fNoticeUrgent" ${!row || row.is_urgent ? "checked" : ""}> 🚨 Urgent (সবার আগে দেখাবে)</label>
+              <label><input type="checkbox" id="fNoticeTicker" ${!row || row.show_in_ticker !== false ? "checked" : ""}> 📢 উপরের রানিং বারে দেখাও</label>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="submit" class="adm-btn-primary" style="flex:1;">${isEdit ? "Update Notice" : "Publish Notice"}</button>
+              ${isEdit ? `<button type="button" class="adm-btn-secondary" onclick="switchTab('notices')">Cancel</button>` : ""}
+            </div>
           </form>
         `;
-      } else if (currentTab === "homework") {
-        area.innerHTML = `
-          <form class="admin-form" onsubmit="submitHomework(event)">
-            <strong>নতুন Home Work / Assignment / Presentation যুক্ত করো</strong>
-            <select id="hType" class="admin-select">
-              <option value="Assignment">Assignment</option>
-              <option value="Presentation">Presentation</option>
-              <option value="Lab Report">Lab Report</option>
+      } else if (activeTab === "homework") {
+        const dueDateVal = row && row.due_iso ? row.due_iso.slice(0, 10) : "";
+        card.innerHTML = `
+          <h3>${isEdit ? "✏️ Home Work এডিট করো" : "➕ নতুন Home Work যুক্ত করো"}</h3>
+          <form class="adm-form" onsubmit="saveHomework(event)">
+            <div class="adm-row-2">
+              <select id="fHwType" class="adm-select">
+                <option value="Assignment" ${row && row.type === "Assignment" ? "selected" : ""}>Assignment</option>
+                <option value="Presentation" ${row && row.type === "Presentation" ? "selected" : ""}>Presentation</option>
+                <option value="Lab Report" ${row && row.type === "Lab Report" ? "selected" : ""}>Lab Report</option>
+              </select>
+              <input type="text" id="fHwSubject" class="adm-input" placeholder="Subject (SPL, EEC, Physics)" value="${row ? row.subject : ""}" required>
+            </div>
+            <input type="text" id="fHwTitle" class="adm-input" placeholder="Topic / কাজের বিস্তারিত" value="${row ? row.title : ""}" required>
+            <input type="date" id="fHwDate" class="adm-input" value="${dueDateVal}" required>
+            <div class="adm-check-row">
+              <label><input type="checkbox" id="fHwTicker" ${!row || row.show_in_ticker !== false ? "checked" : ""}> 📢 উপরের রানিং বারেও দেখাও</label>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="submit" class="adm-btn-primary" style="flex:1;">${isEdit ? "Update Home Work" : "Save Home Work"}</button>
+              ${isEdit ? `<button type="button" class="adm-btn-secondary" onclick="switchTab('homework')">Cancel</button>` : ""}
+            </div>
+          </form>
+        `;
+      } else if (activeTab === "notes") {
+        card.innerHTML = `
+          <h3>${isEdit ? "✏️ Note এডিট করো" : "➕ নতুন Class Note যুক্ত করো"}</h3>
+          <form class="adm-form" onsubmit="saveNote(event)">
+            <select id="fNoteSub" class="adm-select">
+              ${["SPL", "EEC", "Physics", "Calculus", "English"].map(s => `<option value="${s}" ${row && row.subject === s ? "selected" : ""}>${s}</option>`).join("")}
             </select>
-            <input type="text" id="hSubject" class="admin-input" placeholder="Subject (যেমন: SPL, EEC, Physics, English)" required>
-            <input type="text" id="hTitle" class="admin-input" placeholder="Topic / কাজের বিবরণ" required>
-            <input type="date" id="hDate" class="admin-input" required>
-            <button type="submit" class="admin-submit-btn">Save Home Work</button>
+            <input type="text" id="fNoteTitle" class="adm-input" placeholder="Note Title" value="${row ? row.title : ""}" required>
+            <textarea id="fNoteDesc" rows="2" class="adm-textarea" placeholder="সংক্ষিপ্ত বিবরণ" required>${row ? row.description : ""}</textarea>
+            <input type="url" id="fNoteUrl" class="adm-input" placeholder="Google Drive / PDF Link (ঐচ্ছিক)" value="${row ? (row.file_url || "") : ""}">
+            <div style="display:flex; gap:8px;">
+              <button type="submit" class="adm-btn-primary" style="flex:1;">${isEdit ? "Update Note" : "Save Note"}</button>
+              ${isEdit ? `<button type="button" class="adm-btn-secondary" onclick="switchTab('notes')">Cancel</button>` : ""}
+            </div>
           </form>
         `;
       } else {
-        area.innerHTML = `
-          <form class="admin-form" onsubmit="submitNote(event)">
-            <strong>নতুন Class Note যুক্ত করো</strong>
-            <select id="ntSub" class="admin-select">
-              <option value="SPL">SPL</option>
-              <option value="EEC">EEC</option>
-              <option value="Physics">Physics</option>
-              <option value="Calculus">Calculus</option>
-              <option value="English">English</option>
-            </select>
-            <input type="text" id="ntTitle" class="admin-input" placeholder="Note Title" required>
-            <input type="text" id="ntDesc" class="admin-input" placeholder="সংক্ষিপ্ত বিবরণ" required>
-            <input type="url" id="ntUrl" class="admin-input" placeholder="Google Drive / PDF Link (ঐচ্ছিক)">
-            <button type="submit" class="admin-submit-btn">Save Note</button>
+        card.innerHTML = `
+          <h3>${isEdit ? "✏️ Class Routine স্লট এডিট করো" : "➕ Class Routine স্লট যুক্ত করো"}</h3>
+          <form class="adm-form" onsubmit="saveRoutineSlot(event)">
+            <div class="adm-row-2">
+              <select id="fRtSec" class="adm-select">
+                <option value="A" ${row && row.section === "A" ? "selected" : ""}>Section A</option>
+                <option value="B" ${row && row.section === "B" ? "selected" : ""}>Section B</option>
+              </select>
+              <select id="fRtDay" class="adm-select">
+                ${DAY_NAMES.map((d, i) => `<option value="${i}" ${row && Number(row.day_index) === i ? "selected" : ""}>${d}</option>`).join("")}
+              </select>
+            </div>
+            <div class="adm-row-2">
+              <input type="time" id="fRtStart" class="adm-input" value="11:40" required>
+              <input type="time" id="fRtEnd" class="adm-input" value="12:50" required>
+            </div>
+            <input type="text" id="fRtSubject" class="adm-input" placeholder="Course / Subject Name" value="${row ? row.subject : ""}" required>
+            <div class="adm-row-2">
+              <input type="text" id="fRtRoom" class="adm-input" placeholder="Room (e.g. 704, 714)" value="${row ? row.room : ""}" required>
+              <input type="text" id="fRtTeacher" class="adm-input" placeholder="Teacher Name" value="${row ? row.teacher : ""}" required>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="submit" class="adm-btn-primary" style="flex:1;">${isEdit ? "Update Slot" : "Add Class Slot"}</button>
+              ${isEdit ? `<button type="button" class="adm-btn-secondary" onclick="switchTab('routine_slots')">Cancel</button>` : ""}
+            </div>
           </form>
         `;
       }
     }
 
-    async function submitNotice(e) {
+    async function saveNotice(e) {
       e.preventDefault();
+      const payload = {
+        title: document.getElementById("fNoticeTitle").value.trim(),
+        deadline: document.getElementById("fNoticeDeadline").value.trim(),
+        body: document.getElementById("fNoticeBody").value.trim(),
+        is_urgent: document.getElementById("fNoticeUrgent").checked,
+        show_in_ticker: document.getElementById("fNoticeTicker").checked
+      };
       try {
-        await sbInsert("notices", {
-          title: document.getElementById("nTitle").value.trim(),
-          deadline: document.getElementById("nDeadline").value.trim(),
-          body: document.getElementById("nBody").value.trim(),
-          is_urgent: document.getElementById("nUrgent").checked
-        });
-        e.target.reset();
-        showStatus("নোটিশ সফলভাবে পাবলিশ হয়েছে!");
-        loadAdminItems();
-      } catch (err) {
-        showStatus(err.message, true);
-      }
+        if (editingId) await sbUpdate("notices", editingId, payload);
+        else await sbInsert("notices", payload);
+        toast(editingId ? "নোটিশ আপডেট হয়েছে!" : "নতুন নোটিশ পাবলিশ হয়েছে!");
+        switchTab("notices");
+        refreshCounts();
+      } catch (err) { toast(err.message, true); }
     }
 
-    async function submitHomework(e) {
+    async function saveHomework(e) {
       e.preventDefault();
-      const dateVal = document.getElementById("hDate").value;
-      const parts = dateVal.split("-");
-      const dateLabel = `${parseInt(parts[2], 10)}.${parseInt(parts[1], 10)}.${parts[0].slice(-2)}`;
+      const dateVal = document.getElementById("fHwDate").value;
+      const [yy, mm, dd] = dateVal.split("-");
+      const payload = {
+        type: document.getElementById("fHwType").value,
+        subject: document.getElementById("fHwSubject").value.trim(),
+        title: document.getElementById("fHwTitle").value.trim(),
+        date_label: `${parseInt(dd, 10)}.${parseInt(mm, 10)}.${yy.slice(-2)}`,
+        due_iso: `${dateVal}T23:59:59`,
+        show_in_ticker: document.getElementById("fHwTicker").checked
+      };
       try {
-        await sbInsert("homework", {
-          type: document.getElementById("hType").value,
-          subject: document.getElementById("hSubject").value.trim(),
-          title: document.getElementById("hTitle").value.trim(),
-          date_label: dateLabel,
-          due_iso: `${dateVal}T23:59:59`
-        });
-        e.target.reset();
-        showStatus("Home Work সফলভাবে সেভ হয়েছে!");
-        loadAdminItems();
-      } catch (err) {
-        showStatus(err.message, true);
-      }
+        if (editingId) await sbUpdate("homework", editingId, payload);
+        else await sbInsert("homework", payload);
+        toast(editingId ? "Home Work আপডেট হয়েছে!" : "Home Work সেভ হয়েছে!");
+        switchTab("homework");
+        refreshCounts();
+      } catch (err) { toast(err.message, true); }
     }
 
-    async function submitNote(e) {
+    async function saveNote(e) {
       e.preventDefault();
+      const payload = {
+        subject: document.getElementById("fNoteSub").value,
+        title: document.getElementById("fNoteTitle").value.trim(),
+        description: document.getElementById("fNoteDesc").value.trim(),
+        file_url: document.getElementById("fNoteUrl").value.trim()
+      };
       try {
-        await sbInsert("notes", {
-          subject: document.getElementById("ntSub").value,
-          title: document.getElementById("ntTitle").value.trim(),
-          description: document.getElementById("ntDesc").value.trim(),
-          file_url: document.getElementById("ntUrl").value.trim()
-        });
-        e.target.reset();
-        showStatus("Note সফলভাবে সেভ হয়েছে!");
-        loadAdminItems();
-      } catch (err) {
-        showStatus(err.message, true);
-      }
+        if (editingId) await sbUpdate("notes", editingId, payload);
+        else await sbInsert("notes", payload);
+        toast(editingId ? "Note আপডেট হয়েছে!" : "নতুন Note সেভ হয়েছে!");
+        switchTab("notes");
+        refreshCounts();
+      } catch (err) { toast(err.message, true); }
     }
 
-    async function deleteAdminItem(id) {
+    async function saveRoutineSlot(e) {
+      e.preventDefault();
+      const st = document.getElementById("fRtStart").value;
+      const en = document.getElementById("fRtEnd").value;
+      const payload = {
+        section: document.getElementById("fRtSec").value,
+        day_index: Number(document.getElementById("fRtDay").value),
+        start_m: timeToMins(st),
+        end_m: timeToMins(en),
+        time_label: `${format12h(st)} - ${format12h(en)}`,
+        subject: document.getElementById("fRtSubject").value.trim(),
+        room: document.getElementById("fRtRoom").value.trim(),
+        teacher: document.getElementById("fRtTeacher").value.trim()
+      };
       try {
-        await sbDelete(currentTab, id);
-        showStatus("আইটেম ডিলিট করা হয়েছে!");
-        loadAdminItems();
-      } catch (err) {
-        showStatus(err.message, true);
-      }
+        if (editingId) await sbUpdate("routine_slots", editingId, payload);
+        else await sbInsert("routine_slots", payload);
+        toast(editingId ? "রুটিন আপডেট হয়েছে!" : "নতুন ক্লাস স্লট যুক্ত হয়েছে!");
+        switchTab("routine_slots");
+        refreshCounts();
+      } catch (err) { toast(err.message, true); }
     }
 
-    async function loadAdminItems() {
-      const listEl = document.getElementById("adminListArea");
-      if (!isSupabaseConfigured()) {
-        listEl.innerHTML = `<p style="color:#64748b; font-size:0.85rem;">Supabase কনফিগার করলে এখানে লাইভ আইটেম দেখাবে।</p>`;
-        return;
-      }
-      listEl.innerHTML = `<p style="color:#64748b; font-size:0.85rem;">Loading...</p>`;
+    function startEdit(id) {
+      const row = cachedRows.find(r => String(r.id) === String(id));
+      if (!row) return;
+      editingId = id;
+      renderForm(row);
+      document.getElementById("admFormCard").scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function removeRecord(id) {
       try {
-        const rows = await sbSelect(currentTab);
-        if (!rows || !rows.length) {
-          listEl.innerHTML = `<p style="color:#64748b; font-size:0.85rem;">কোনো আইটেম নেই।</p>`;
+        await sbDelete(activeTab, id);
+        toast("রেকর্ড ডিলিট করা হয়েছে!");
+        loadRecords();
+        refreshCounts();
+      } catch (err) { toast(err.message, true); }
+    }
+
+    async function loadRecords() {
+      const listEl = document.getElementById("admRecordsList");
+      listEl.innerHTML = `<p style="color:#64748b; font-size:0.84rem;">Loading...</p>`;
+      try {
+        const order = activeTab === "routine_slots" ? "day_index.asc,start_m.asc" : "created_at.desc";
+        const rows = await sbSelect(activeTab, order);
+        cachedRows = rows || [];
+        if (!cachedRows.length) {
+          listEl.innerHTML = `<p style="color:#64748b; font-size:0.84rem;">কোনো লাইভ রেকর্ড নেই। বাম পাশ থেকে যুক্ত করো।</p>`;
           return;
         }
-        listEl.innerHTML = rows.map(r => `
-          <div class="admin-item-row">
-            <div>
-              <strong>${r.title}</strong>
-              <div style="font-size:0.78rem; color:#64748b; margin-top:2px;">
-                ${r.deadline || r.date_label || r.subject || ""}
+        listEl.innerHTML = cachedRows.map(r => {
+          const title = activeTab === "routine_slots"
+            ? `Sec ${r.section} • ${DAY_NAMES[r.day_index]} — ${r.subject}`
+            : r.title;
+          const sub = activeTab === "routine_slots"
+            ? `${r.time_label} • Room ${r.room} • ${r.teacher}`
+            : `${r.deadline ? `Last Date: ${r.deadline} • ` : ""}${r.date_label || r.subject || ""}`;
+          return `
+            <div class="adm-item ${r.is_urgent ? "is-urgent" : ""}">
+              <div>
+                <strong style="font-size:0.9rem; color:#0f172a;">${title}</strong>
+                <div style="font-size:0.78rem; color:#64748b; margin-top:3px;">${sub}</div>
+              </div>
+              <div class="adm-item-actions">
+                <button type="button" class="adm-edit-btn" onclick="startEdit('${r.id}')">Edit</button>
+                <button type="button" class="adm-del-btn" onclick="removeRecord('${r.id}')">Delete</button>
               </div>
             </div>
-            <button type="button" class="admin-del-btn" onclick="deleteAdminItem('${r.id}')">Delete</button>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       } catch (err) {
-        listEl.innerHTML = `<p style="color:#b91c1c; font-size:0.85rem;">${err.message}</p>`;
+        listEl.innerHTML = `<p style="color:#b91c1c; font-size:0.84rem;">${err.message}</p>`;
       }
     }
 
     if (sessionStorage.getItem("cse_rocks_admin_ok") === "1") {
-      document.getElementById("adminLockView").style.display = "none";
-      document.getElementById("adminMainView").style.display = "block";
-      renderAdminForm();
-      loadAdminItems();
+      showDashboard();
     }
   </script>
 </body>

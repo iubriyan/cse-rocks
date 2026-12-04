@@ -1,5 +1,5 @@
 /* ============================================================
-   CSE Rocks — Supabase Configuration & Simple REST Helper
+   CSE Rocks — Supabase Configuration & Full CRUD Helper
    ============================================================ */
 
 const CSE_SUPABASE_CONFIG = {
@@ -50,6 +50,26 @@ async function sbInsert(table, payload) {
   if (!res.ok) {
     const errText = await res.text();
     throw new Error(errText || `Failed to insert into ${table}`);
+  }
+  return await res.json();
+}
+
+async function sbUpdate(table, id, payload) {
+  if (!isSupabaseConfigured()) throw new Error("Supabase URL/Key সেট করা হয়নি");
+  const endpoint = `${CSE_SUPABASE_CONFIG.url}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}`;
+  const res = await fetch(endpoint, {
+    method: "PATCH",
+    headers: {
+      apikey: CSE_SUPABASE_CONFIG.anonKey,
+      Authorization: `Bearer ${CSE_SUPABASE_CONFIG.anonKey}`,
+      "Content-Type": "application/json",
+      Prefer: "return=representation"
+    },
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(errText || `Failed to update ${table}`);
   }
   return await res.json();
 }

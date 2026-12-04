@@ -1,75 +1,88 @@
 /* ============================================================
-   CSE Rocks — Time Greetings, V3 Class Schedule, Notices & Supabase Sync
+   CSE Rocks — Live Schedule, Priority Running Ticker & Supabase Sync
    ============================================================ */
 
-const CSE_ROCKS_NOTICE_ITEMS = [
+const DEFAULT_CSE_NOTICES = [
   {
     id: "form-fillup",
     urgent: true,
-    tickerText:
-      "🚨 জরুরি নোটিশ (ফর্ম ফিলাপ): ফর্ম ফিলাপের লাস্ট ডেট ১০ ডিসেম্বর। ফর্ম ফিলাপের জন্য ৬ তলার ডকুমেন্টস থেকে ফরম সংগ্রহ করতে হবে।",
-    title: "🚨 জরুরি নোটিশ — ফর্ম ফিলাপ",
-    lines: [
-      "<strong>লাস্ট ডেট:</strong> ১০ ডিসেম্বর",
-      "<strong>ফর্ম সংগ্রহ:</strong> ৬ তলার ডকুমেন্টস থেকে ফরম সংগ্রহ করতে হবে।"
-    ]
-  },
-  {
-    id: "presentation",
-    urgent: false,
-    tickerText:
-      "📌 Presentation — Date: 9.12.26 | Subjects: English & Physics",
-    title: "📌 Presentation",
-    lines: [
-      "<strong>Date:</strong> 9.12.26",
-      "<strong>Subjects:</strong> English &amp; Physics"
-    ]
-  },
-  {
-    id: "assignment",
-    urgent: false,
-    tickerText:
-      "📌 Assignment — SPL (8.12.26: Chapter 1, 2, 3, 4 — Last 5 years all board question) • English (23.12.26: 2 & 3 No question of last 10 years) • Physics (15.12.2026: Suggestion Question)",
-    title: "📌 Assignment",
-    subItems: [
-      "<strong>SPL:</strong> Date: 8.12.26 — Topic: Chapter 1, 2, 3, 4 — Last 5 years all board question",
-      "<strong>English:</strong> Date: 23.12.26 — Topic: 2 &amp; 3 No question of last 10 years",
-      "<strong>Physics:</strong> Date: 15.12.2026 — Topic: Suggestion Question"
-    ]
-  },
-  {
-    id: "eec-lab",
-    urgent: false,
-    tickerText:
-      "📌 EEC Lab Report — Date: 8.12.26 | Topic: Determination of Characteristic Curve of a Diode",
-    title: "📌 EEC Lab Report",
-    lines: [
-      "<strong>Date:</strong> 8.12.26",
-      "<strong>Topic:</strong> Determination of Characteristic Curve of a Diode"
-    ]
+    show_in_ticker: true,
+    title: "জরুরি নোটিশ — ফর্ম ফিলাপ",
+    deadline: "১০ ডিসেম্বর",
+    body: "ফর্ম ফিলাপের লাস্ট ডেট ১০ ডিসেম্বর। ফর্ম ফিলাপের জন্য ৬ তলার ডকুমেন্টস থেকে ফরম সংগ্রহ করতে হবে।"
   }
 ];
+
+const DEFAULT_CSE_HOMEWORK = [
+  {
+    id: "hw-1",
+    type: "Presentation",
+    subject: "English & Physics",
+    title: "Presentation — Subjects: English & Physics",
+    date_label: "9.12.26",
+    due_iso: "2026-12-09T23:59:59",
+    show_in_ticker: true
+  },
+  {
+    id: "hw-2",
+    type: "Assignment",
+    subject: "SPL",
+    title: "SPL Assignment — Chapter 1, 2, 3, 4 (Last 5 years all board question)",
+    date_label: "8.12.26",
+    due_iso: "2026-12-08T23:59:59",
+    show_in_ticker: true
+  },
+  {
+    id: "hw-3",
+    type: "Lab Report",
+    subject: "EEC",
+    title: "EEC Lab Report — Determination of Characteristic Curve of a Diode",
+    date_label: "8.12.26",
+    due_iso: "2026-12-08T23:59:59",
+    show_in_ticker: true
+  },
+  {
+    id: "hw-4",
+    type: "Assignment",
+    subject: "Physics",
+    title: "Physics Assignment — Suggestion Question",
+    date_label: "15.12.2026",
+    due_iso: "2026-12-15T23:59:59",
+    show_in_ticker: true
+  },
+  {
+    id: "hw-5",
+    type: "Assignment",
+    subject: "English",
+    title: "English Assignment — 2 & 3 No question of last 10 years",
+    date_label: "23.12.26",
+    due_iso: "2026-12-23T23:59:59",
+    show_in_ticker: true
+  }
+];
+
+let CSE_ROCKS_NOTICE_ITEMS = [];
 
 const CSE_ROCKS_SCHEDULE = {
   A: {
     baseRoom: "704",
     days: {
-      0: [ // Sunday
+      0: [
         { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Structured Programming Language", room: "714", teacher: "Poly Bhoumik (PB)" },
         { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Structured Programming Language Lab", room: "714", teacher: "Poly Bhoumik (PB)" },
         { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Calculus", room: "704", teacher: "Md Zakir Hossain (MZH)" }
       ],
-      1: [ // Monday
+      1: [
         { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Calculus", room: "704", teacher: "Md Zakir Hossain (MZH)" },
         { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Electrical and Electronic Circuit", room: "704", teacher: "Tanzum Sultana (TS)" },
         { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "English", room: "704", teacher: "Sabrina Quadir (SQ)" }
       ],
-      2: [ // Tuesday
+      2: [
         { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Physics", room: "704", teacher: "Mubtasim Fuad Opee (MFO)" },
         { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Structured Programming Language", room: "704", teacher: "Poly Bhoumik (PB)" },
         { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Electrical and Electronic Circuit Lab", room: "713", teacher: "Saidur Rahman (SR)" }
       ],
-      3: [ // Wednesday
+      3: [
         { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "English", room: "704", teacher: "Sabrina Quadir (SQ)" },
         { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Electrical and Electronic Circuit", room: "704", teacher: "Tanzum Sultana (TS)" },
         { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Physics", room: "704", teacher: "Mubtasim Fuad Opee (MFO)" }
@@ -79,22 +92,22 @@ const CSE_ROCKS_SCHEDULE = {
   B: {
     baseRoom: "706",
     days: {
-      0: [ // Sunday
+      0: [
         { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Physics", room: "706", teacher: "Md. Parvezur Rahman Mahin (PRM)" },
         { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Calculus", room: "706", teacher: "Md. Imran Hossain (MIH)" },
         { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Electrical and Electronic Circuit", room: "706", teacher: "Saidur Rahman (SR)" }
       ],
-      1: [ // Monday
+      1: [
         { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "English", room: "706", teacher: "Farjana Parvin (FP)" },
         { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Calculus", room: "706", teacher: "Md. Imran Hossain (MIH)" },
         { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Electrical and Electronic Circuit Lab", room: "713", teacher: "Saidur Rahman (SR)" }
       ],
-      2: [ // Tuesday
+      2: [
         { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Structured Programming Language", room: "706", teacher: "Md. Mushfiqur Rahaman (MMR)" },
         { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Electrical and Electronic Circuit", room: "706", teacher: "Saidur Rahman (SR)" },
         { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Physics", room: "706", teacher: "Md. Parvezur Rahman Mahin (PRM)" }
       ],
-      3: [ // Wednesday
+      3: [
         { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "English", room: "706", teacher: "Farjana Parvin (FP)" },
         { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Structured Programming Language", room: "706", teacher: "Md. Mushfiqur Rahaman (MMR)" },
         { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Structured Programming Language Lab", room: "714", teacher: "Md. Mushfiqur Rahaman (MMR)" }
@@ -107,19 +120,51 @@ let activeHomeSection = localStorage.getItem("cse_rocks_section") || "A";
 let isTodayListExpanded = false;
 let isNoticeBoardExpanded = false;
 
+function buildCombinedFeed(noticesList, hwList) {
+  const sortedNotices = [...noticesList].sort((a, b) => Number(Boolean(b.is_urgent ?? b.urgent)) - Number(Boolean(a.is_urgent ?? a.urgent)));
+  const feed = [];
+
+  sortedNotices.forEach((n, i) => {
+    const isUrgent = Boolean(n.is_urgent ?? n.urgent);
+    if (n.show_in_ticker === false) return;
+    feed.push({
+      id: n.id || `n-${i}`,
+      urgent: isUrgent,
+      tickerText: `${isUrgent ? "🚨 URGENT:" : "🔔 Notice:"} ${n.title}${n.deadline ? ` (Last Date: ${n.deadline})` : ""} — ${n.body}`,
+      title: `${isUrgent ? "🚨" : "🔔"} ${n.title}`,
+      lines: [
+        n.deadline ? `<strong>Last Date:</strong> ${n.deadline}` : "",
+        n.body
+      ].filter(Boolean)
+    });
+  });
+
+  hwList.forEach((h, i) => {
+    if (h.show_in_ticker === false) return;
+    const dLabel = h.date_label || h.dateLabel || "";
+    feed.push({
+      id: h.id || `hw-${i}`,
+      urgent: false,
+      tickerText: `📌 ${h.type} (${h.subject}) — ${h.title}${dLabel ? ` | Date: ${dLabel}` : ""}`,
+      title: `📌 ${h.type} • ${h.subject}`,
+      lines: [
+        dLabel ? `<strong>Date:</strong> ${dLabel}` : "",
+        h.title
+      ].filter(Boolean)
+    });
+  });
+
+  CSE_ROCKS_NOTICE_ITEMS = feed;
+}
+
 function updateHeaderGreeting() {
   const el = document.getElementById("sdTimeGreeting");
   if (!el) return;
   const h = new Date().getHours();
-  if (h >= 5 && h < 12) {
-    el.textContent = "Good Morning ☀️";
-  } else if (h >= 12 && h < 17) {
-    el.textContent = "Good Afternoon 👋";
-  } else if (h >= 17 && h < 21) {
-    el.textContent = "Good Evening 🌆";
-  } else {
-    el.textContent = "Good Night 🌙";
-  }
+  if (h >= 5 && h < 12) el.textContent = "Good Morning ☀️";
+  else if (h >= 12 && h < 17) el.textContent = "Good Afternoon 👋";
+  else if (h >= 17 && h < 21) el.textContent = "Good Evening 🌆";
+  else el.textContent = "Good Night 🌙";
 }
 
 function renderNoticeTicker() {
@@ -148,15 +193,10 @@ function renderExpandedNotices() {
     const linesHtml = Array.isArray(item.lines)
       ? `<p class="notice-detail-card__body">${item.lines.join("<br>")}</p>`
       : "";
-    const subItemsHtml = Array.isArray(item.subItems)
-      ? `<ul class="notice-detail-sublist">${item.subItems.map((li) => `<li>${li}</li>`).join("")}</ul>`
-      : "";
-
     return `
       <div class="notice-detail-card ${urgentClass}">
         <h3 class="notice-detail-card__title">${item.title}</h3>
         ${linesHtml}
-        ${subItemsHtml}
       </div>
     `;
   }).join("");
@@ -206,10 +246,7 @@ function updateTodayStrip() {
   const secBtn = document.getElementById("tsSectionToggle");
 
   if (!statusEl || !subjEl) return;
-
-  if (secBtn) {
-    secBtn.textContent = `Sec ${activeHomeSection}`;
-  }
+  if (secBtn) secBtn.textContent = `Sec ${activeHomeSection}`;
 
   const now = new Date();
   const dayIdx = now.getDay();
@@ -255,15 +292,12 @@ function updateTodayStrip() {
     if (teacherEl) teacherEl.textContent = `${liveCls.teacher} • ${liveCls.time}`;
 
     if (left >= 60) {
-      const hrs = Math.floor(left / 60);
-      const mins = left % 60;
-      if (numEl) numEl.textContent = `${hrs}h ${mins}m`;
+      if (numEl) numEl.textContent = `${Math.floor(left / 60)}h ${left % 60}m`;
       if (unitEl) unitEl.textContent = "left";
     } else {
       if (numEl) numEl.textContent = `${left}`;
       if (unitEl) unitEl.textContent = "mins left";
     }
-
     if (fillEl) fillEl.style.width = `${pct}%`;
     return;
   }
@@ -276,15 +310,12 @@ function updateTodayStrip() {
     if (teacherEl) teacherEl.textContent = `${nextCls.teacher} • ${nextCls.time}`;
 
     if (wait >= 60) {
-      const hrs = Math.floor(wait / 60);
-      const mins = wait % 60;
-      if (numEl) numEl.textContent = `${hrs}h ${mins}m`;
+      if (numEl) numEl.textContent = `${Math.floor(wait / 60)}h ${wait % 60}m`;
       if (unitEl) unitEl.textContent = "to start";
     } else {
       if (numEl) numEl.textContent = `${wait}`;
       if (unitEl) unitEl.textContent = "mins to start";
     }
-
     if (fillEl) fillEl.style.width = "16%";
     return;
   }
@@ -309,37 +340,51 @@ window.toggleHomeRoutineSection = function toggleHomeRoutineSection() {
   updateTodayStrip();
 };
 
-async function syncNoticesFromSupabase() {
+async function syncAllLiveData() {
+  buildCombinedFeed(DEFAULT_CSE_NOTICES, DEFAULT_CSE_HOMEWORK);
+  renderNoticeTicker();
+  renderExpandedNotices();
+
   if (typeof sbSelect !== "function" || !isSupabaseConfigured()) return;
+
   try {
-    const rows = await sbSelect("notices");
-    if (Array.isArray(rows) && rows.length) {
-      CSE_ROCKS_NOTICE_ITEMS.length = 0;
-      rows.forEach((n, idx) => {
-        const urgent = Boolean(n.is_urgent);
-        CSE_ROCKS_NOTICE_ITEMS.push({
-          id: n.id || `sb-n-${idx}`,
-          urgent,
-          tickerText: `${urgent ? "🚨" : "📌"} ${n.title}${n.deadline ? ` (${n.deadline})` : ""}: ${n.body}`,
-          title: `${urgent ? "🚨" : "📌"} ${n.title}`,
-          lines: [
-            n.deadline ? `<strong>লাস্ট ডেট:</strong> ${n.deadline}` : "",
-            n.body
-          ].filter(Boolean)
+    const [dbNotices, dbHw, dbRoutine] = await Promise.all([
+      sbSelect("notices").catch(() => null),
+      sbSelect("homework").catch(() => null),
+      sbSelect("routine_slots", "start_m.asc").catch(() => null)
+    ]);
+
+    const finalNotices = Array.isArray(dbNotices) && dbNotices.length ? dbNotices : DEFAULT_CSE_NOTICES;
+    const finalHw = Array.isArray(dbHw) && dbHw.length ? dbHw : DEFAULT_CSE_HOMEWORK;
+    buildCombinedFeed(finalNotices, finalHw);
+    renderNoticeTicker();
+    renderExpandedNotices();
+
+    if (Array.isArray(dbRoutine) && dbRoutine.length) {
+      CSE_ROCKS_SCHEDULE.A.days = {};
+      CSE_ROCKS_SCHEDULE.B.days = {};
+      dbRoutine.forEach(slot => {
+        const sec = slot.section === "B" ? "B" : "A";
+        const d = Number(slot.day_index);
+        if (!CSE_ROCKS_SCHEDULE[sec].days[d]) CSE_ROCKS_SCHEDULE[sec].days[d] = [];
+        CSE_ROCKS_SCHEDULE[sec].days[d].push({
+          startM: Number(slot.start_m),
+          endM: Number(slot.end_m),
+          time: slot.time_label,
+          subject: slot.subject,
+          room: slot.room,
+          teacher: slot.teacher
         });
       });
-      renderNoticeTicker();
-      renderExpandedNotices();
+      updateTodayStrip();
     }
   } catch (_) {}
 }
 
 function initCseRocksHome() {
   updateHeaderGreeting();
-  renderNoticeTicker();
-  renderExpandedNotices();
   updateTodayStrip();
-  syncNoticesFromSupabase();
+  syncAllLiveData();
 
   setInterval(() => {
     updateHeaderGreeting();
