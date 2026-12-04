@@ -3,17 +3,18 @@
    ============================================================ */
 
 const CSE_SUPABASE_CONFIG = {
-  url: "https://lzsbzlwjpnevzugloiio.supabase.co",      // যেমন: "https://abcd1234.supabase.co"
-  anonKey: "sb_publishable_IAo6F-xU7Oj5YHy3eRyWqw_FlEMTOFo",    // তোমার Supabase anon public key
-  adminPin: "2626"                      // মোবাইল Admin প্যানেলে ঢোকার PIN
+  url: "https://lzsbzlwjpnevzugloiio.supabase.co",
+  anonKey: "sb_publishable_IAo6F-xU7Oj5YHy3eRyWqw_FlEMTOFo",
+  adminPin: "2626"
 };
 
 function isSupabaseConfigured() {
-  return (
+  return Boolean(
     CSE_SUPABASE_CONFIG.url &&
-    !CSE_SUPABASE_CONFIG.url.includes("https://lzsbzlwjpnevzugloiio.supabase.co") &&
+    CSE_SUPABASE_CONFIG.url.startsWith("https://") &&
+    !CSE_SUPABASE_CONFIG.url.includes("YOUR_SUPABASE_PROJECT_URL") &&
     CSE_SUPABASE_CONFIG.anonKey &&
-    !CSE_SUPABASE_CONFIG.anonKey.includes("sb_publishable_IAo6F-xU7Oj5YHy3eRyWqw_FlEMTOFo")
+    !CSE_SUPABASE_CONFIG.anonKey.includes("YOUR_SUPABASE_ANON_KEY")
   );
 }
 
@@ -26,7 +27,10 @@ async function sbSelect(table, orderBy = "created_at.desc") {
       Authorization: `Bearer ${CSE_SUPABASE_CONFIG.anonKey}`
     }
   });
-  if (!res.ok) throw new Error(`Failed to load ${table}`);
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(errText || `Failed to load ${table}`);
+  }
   return await res.json();
 }
 
