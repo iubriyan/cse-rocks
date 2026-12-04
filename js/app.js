@@ -1,5 +1,5 @@
 /* ============================================================
-   CSE Rocks — Time Greetings, V3 Class Schedule & Expandable Notices
+   CSE Rocks — Time Greetings, V3 Class Schedule, Notices & Supabase Sync
    ============================================================ */
 
 const CSE_ROCKS_NOTICE_ITEMS = [
@@ -11,7 +11,7 @@ const CSE_ROCKS_NOTICE_ITEMS = [
     title: "🚨 জরুরি নোটিশ — ফর্ম ফিলাপ",
     lines: [
       "<strong>লাস্ট ডেট:</strong> ১০ ডিসেম্বর",
-      "<strong>ফর্ম সংগ্রহ:</strong> ৬ তলার ডকুমেন্টস থেকে ফর্ম সংগ্রহ করতে হবে।"
+      "<strong>ফর্ম সংগ্রহ:</strong> ৬ তলার ডকুমেন্টস থেকে ফরম সংগ্রহ করতে হবে।"
     ]
   },
   {
@@ -309,11 +309,37 @@ window.toggleHomeRoutineSection = function toggleHomeRoutineSection() {
   updateTodayStrip();
 };
 
+async function syncNoticesFromSupabase() {
+  if (typeof sbSelect !== "function" || !isSupabaseConfigured()) return;
+  try {
+    const rows = await sbSelect("notices");
+    if (Array.isArray(rows) && rows.length) {
+      CSE_ROCKS_NOTICE_ITEMS.length = 0;
+      rows.forEach((n, idx) => {
+        const urgent = Boolean(n.is_urgent);
+        CSE_ROCKS_NOTICE_ITEMS.push({
+          id: n.id || `sb-n-${idx}`,
+          urgent,
+          tickerText: `${urgent ? "🚨" : "📌"} ${n.title}${n.deadline ? ` (${n.deadline})` : ""}: ${n.body}`,
+          title: `${urgent ? "🚨" : "📌"} ${n.title}`,
+          lines: [
+            n.deadline ? `<strong>লাস্ট ডেট:</strong> ${n.deadline}` : "",
+            n.body
+          ].filter(Boolean)
+        });
+      });
+      renderNoticeTicker();
+      renderExpandedNotices();
+    }
+  } catch (_) {}
+}
+
 function initCseRocksHome() {
   updateHeaderGreeting();
   renderNoticeTicker();
   renderExpandedNotices();
   updateTodayStrip();
+  syncNoticesFromSupabase();
 
   setInterval(() => {
     updateHeaderGreeting();

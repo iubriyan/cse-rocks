@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — CSE Rocks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <style>
+    .admin-lock-box {
+      max-width: 400px;
+      margin: 12px auto;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .admin-tab-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .admin-tab-btn.is-active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .admin-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .admin-input,
+    .admin-select,
+    .admin-textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #ffffff;
+      color: #0f172a;
+      box-sizing: border-box;
+    }
+    .admin-submit-btn {
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .admin-item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .admin-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+    }
+    .admin-del-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .admin-status-msg {
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header"></header>
+
+  <div class="hub-container">
+    <a href="../index.html" class="hub-back-btn" style="text-decoration: none;">← Back to Home</a>
+
+    <div class="hub-panel">
+      <h2>🛠️ CSE Rocks Mobile Admin Panel</h2>
+
+      <div id="adminStatusMsg" class="admin-status-msg"></div>
+
+      <!-- PIN Lock Screen -->
+      <div id="adminLockView" class="admin-lock-box">
+        <h3 style="margin: 0 0 8px 0; color: #0f172a;">Admin PIN দিয়ে আনলক করো</h3>
+        <p style="margin: 0 0 14px 0; font-size: 0.83rem; color: #64748b;">ডিফল্ট PIN: 2626 (চাইলে supabase-config.js থেকে বদলাতে পারো)</p>
+        <input type="password" id="adminPinInput" class="admin-input" placeholder="Enter PIN" style="margin-bottom: 10px; text-align: center;">
+        <button type="button" class="admin-submit-btn" style="width: 100%;" onclick="unlockAdminPanel()">Unlock Panel</button>
+      </div>
+
+      <!-- Main Admin Dashboard -->
+      <div id="adminMainView" style="display: none;">
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab-btn is-active" id="tabBtnNotice" onclick="switchAdminTab('notices')">Notices</button>
+          <button type="button" class="admin-tab-btn" id="tabBtnHomework" onclick="switchAdminTab('homework')">Home Work</button>
+          <button type="button" class="admin-tab-btn" id="tabBtnNotes" onclick="switchAdminTab('notes')">Notes</button>
+        </div>
+
+        <div id="adminFormArea"></div>
+        <h3 style="margin: 0 0 10px 0; font-size: 0.98rem; color: #0f172a;">Live Database Items</h3>
+        <div id="adminListArea" class="admin-item-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/shared-header.js"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script>
+    let currentTab = "notices";
+
+    function showStatus(text, isError = false) {
+      const el = document.getElementById("adminStatusMsg");
+      el.style.display = "block";
+      el.style.background = isError ? "#fef2f2" : "#ecfdf5";
+      el.style.color = isError ? "#b91c1c" : "#047857";
+      el.style.border = isError ? "1px solid #fca5a5" : "1px solid #a7f3d0";
+      el.textContent = text;
+    }
+
+    function unlockAdminPanel() {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin !== CSE_SUPABASE_CONFIG.adminPin) {
+        showStatus("ভুল PIN দিয়েছো! আবার চেষ্টা করো।", true);
+        return;
+      }
+      sessionStorage.setItem("cse_rocks_admin_ok", "1");
+      document.getElementById("adminLockView").style.display = "none";
+      document.getElementById("adminMainView").style.display = "block";
+      if (!isSupabaseConfigured()) {
+        showStatus("সতর্কতা: js/supabase-config.js ফাইলে তোমার Supabase URL ও Anon Key বসাও।", true);
+      }
+      renderAdminForm();
+      loadAdminItems();
+    }
+
+    function switchAdminTab(tab) {
+      currentTab = tab;
+      document.getElementById("tabBtnNotice").classList.toggle("is-active", tab === "notices");
+      document.getElementById("tabBtnHomework").classList.toggle("is-active", tab === "homework");
+      document.getElementById("tabBtnNotes").classList.toggle("is-active", tab === "notes");
+      renderAdminForm();
+      loadAdminItems();
+    }
+
+    function renderAdminForm() {
+      const area = document.getElementById("adminFormArea");
+      if (currentTab === "notices") {
+        area.innerHTML = `
+          <form class="admin-form" onsubmit="submitNotice(event)">
+            <strong>নতুন নোটিশ যুক্ত করো</strong>
+            <input type="text" id="nTitle" class="admin-input" placeholder="নোটিশের শিরোনাম (যেমন: ফর্ম ফিলাপের জরুরি নোটিশ)" required>
+            <input type="text" id="nDeadline" class="admin-input" placeholder="লাস্ট ডেট (যেমন: ১০ ডিসেম্বর)" required>
+            <textarea id="nBody" rows="3" class="admin-textarea" placeholder="বিস্তারিত তথ্য (যেমন: ৬ তলার ডকুমেন্টস থেকে ফরম সংগ্রহ করতে হবে)..." required></textarea>
+            <label style="font-size: 0.84rem; font-weight: 700; color: #334155;">
+              <input type="checkbox" id="nUrgent" checked> Urgent Notice হিসেবে দেখাও
+            </label>
+            <button type="submit" class="admin-submit-btn">Publish Notice</button>
+          </form>
+        `;
+      } else if (currentTab === "homework") {
+        area.innerHTML = `
+          <form class="admin-form" onsubmit="submitHomework(event)">
+            <strong>নতুন Home Work / Assignment / Presentation যুক্ত করো</strong>
+            <select id="hType" class="admin-select">
+              <option value="Assignment">Assignment</option>
+              <option value="Presentation">Presentation</option>
+              <option value="Lab Report">Lab Report</option>
+            </select>
+            <input type="text" id="hSubject" class="admin-input" placeholder="Subject (যেমন: SPL, EEC, Physics, English)" required>
+            <input type="text" id="hTitle" class="admin-input" placeholder="Topic / কাজের বিবরণ" required>
+            <input type="date" id="hDate" class="admin-input" required>
+            <button type="submit" class="admin-submit-btn">Save Home Work</button>
+          </form>
+        `;
+      } else {
+        area.innerHTML = `
+          <form class="admin-form" onsubmit="submitNote(event)">
+            <strong>নতুন Class Note যুক্ত করো</strong>
+            <select id="ntSub" class="admin-select">
+              <option value="SPL">SPL</option>
+              <option value="EEC">EEC</option>
+              <option value="Physics">Physics</option>
+              <option value="Calculus">Calculus</option>
+              <option value="English">English</option>
+            </select>
+            <input type="text" id="ntTitle" class="admin-input" placeholder="Note Title" required>
+            <input type="text" id="ntDesc" class="admin-input" placeholder="সংক্ষিপ্ত বিবরণ" required>
+            <input type="url" id="ntUrl" class="admin-input" placeholder="Google Drive / PDF Link (ঐচ্ছিক)">
+            <button type="submit" class="admin-submit-btn">Save Note</button>
+          </form>
+        `;
+      }
+    }
+
+    async function submitNotice(e) {
+      e.preventDefault();
+      try {
+        await sbInsert("notices", {
+          title: document.getElementById("nTitle").value.trim(),
+          deadline: document.getElementById("nDeadline").value.trim(),
+          body: document.getElementById("nBody").value.trim(),
+          is_urgent: document.getElementById("nUrgent").checked
+        });
+        e.target.reset();
+        showStatus("নোটিশ সফলভাবে পাবলিশ হয়েছে!");
+        loadAdminItems();
+      } catch (err) {
+        showStatus(err.message, true);
+      }
+    }
+
+    async function submitHomework(e) {
+      e.preventDefault();
+      const dateVal = document.getElementById("hDate").value;
+      const parts = dateVal.split("-");
+      const dateLabel = `${parseInt(parts[2], 10)}.${parseInt(parts[1], 10)}.${parts[0].slice(-2)}`;
+      try {
+        await sbInsert("homework", {
+          type: document.getElementById("hType").value,
+          subject: document.getElementById("hSubject").value.trim(),
+          title: document.getElementById("hTitle").value.trim(),
+          date_label: dateLabel,
+          due_iso: `${dateVal}T23:59:59`
+        });
+        e.target.reset();
+        showStatus("Home Work সফলভাবে সেভ হয়েছে!");
+        loadAdminItems();
+      } catch (err) {
+        showStatus(err.message, true);
+      }
+    }
+
+    async function submitNote(e) {
+      e.preventDefault();
+      try {
+        await sbInsert("notes", {
+          subject: document.getElementById("ntSub").value,
+          title: document.getElementById("ntTitle").value.trim(),
+          description: document.getElementById("ntDesc").value.trim(),
+          file_url: document.getElementById("ntUrl").value.trim()
+        });
+        e.target.reset();
+        showStatus("Note সফলভাবে সেভ হয়েছে!");
+        loadAdminItems();
+      } catch (err) {
+        showStatus(err.message, true);
+      }
+    }
+
+    async function deleteAdminItem(id) {
+      try {
+        await sbDelete(currentTab, id);
+        showStatus("আইটেম ডিলিট করা হয়েছে!");
+        loadAdminItems();
+      } catch (err) {
+        showStatus(err.message, true);
+      }
+    }
+
+    async function loadAdminItems() {
+      const listEl = document.getElementById("adminListArea");
+      if (!isSupabaseConfigured()) {
+        listEl.innerHTML = `<p style="color:#64748b; font-size:0.85rem;">Supabase কনফিগার করলে এখানে লাইভ আইটেম দেখাবে।</p>`;
+        return;
+      }
+      listEl.innerHTML = `<p style="color:#64748b; font-size:0.85rem;">Loading...</p>`;
+      try {
+        const rows = await sbSelect(currentTab);
+        if (!rows || !rows.length) {
+          listEl.innerHTML = `<p style="color:#64748b; font-size:0.85rem;">কোনো আইটেম নেই।</p>`;
+          return;
+        }
+        listEl.innerHTML = rows.map(r => `
+          <div class="admin-item-row">
+            <div>
+              <strong>${r.title}</strong>
+              <div style="font-size:0.78rem; color:#64748b; margin-top:2px;">
+                ${r.deadline || r.date_label || r.subject || ""}
+              </div>
+            </div>
+            <button type="button" class="admin-del-btn" onclick="deleteAdminItem('${r.id}')">Delete</button>
+          </div>
+        `).join("");
+      } catch (err) {
+        listEl.innerHTML = `<p style="color:#b91c1c; font-size:0.85rem;">${err.message}</p>`;
+      }
+    }
+
+    if (sessionStorage.getItem("cse_rocks_admin_ok") === "1") {
+      document.getElementById("adminLockView").style.display = "none";
+      document.getElementById("adminMainView").style.display = "block";
+      renderAdminForm();
+      loadAdminItems();
+    }
+  </script>
+</body>
+
+</html>
