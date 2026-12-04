@@ -1,5 +1,5 @@
 /* ============================================================
-   CSE Rocks — Live Schedule, Priority Running Ticker & Supabase Sync
+   CSE Rocks — Live Schedule, Extra/Seminar Override & Ticker Sync
    ============================================================ */
 
 const DEFAULT_CSE_NOTICES = [
@@ -68,24 +68,24 @@ const CSE_ROCKS_SCHEDULE = {
     baseRoom: "704",
     days: {
       0: [
-        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Structured Programming Language", room: "714", teacher: "Poly Bhoumik (PB)" },
-        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Structured Programming Language Lab", room: "714", teacher: "Poly Bhoumik (PB)" },
-        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Calculus", room: "704", teacher: "Md Zakir Hossain (MZH)" }
+        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "SPL", room: "714", teacher: "Poly Bhoumik (PB)", eventType: "Regular Class" },
+        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "SPL Lab", room: "714", teacher: "Poly Bhoumik (PB)", eventType: "Regular Class" },
+        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Calculus", room: "704", teacher: "Md Zakir Hossain (MZH)", eventType: "Regular Class" }
       ],
       1: [
-        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Calculus", room: "704", teacher: "Md Zakir Hossain (MZH)" },
-        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Electrical and Electronic Circuit", room: "704", teacher: "Tanzum Sultana (TS)" },
-        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "English", room: "704", teacher: "Sabrina Quadir (SQ)" }
+        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Calculus", room: "704", teacher: "Md Zakir Hossain (MZH)", eventType: "Regular Class" },
+        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "EEC", room: "704", teacher: "Tanzum Sultana (TS)", eventType: "Regular Class" },
+        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "English", room: "704", teacher: "Sabrina Quadir (SQ)", eventType: "Regular Class" }
       ],
       2: [
-        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Physics", room: "704", teacher: "Mubtasim Fuad Opee (MFO)" },
-        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Structured Programming Language", room: "704", teacher: "Poly Bhoumik (PB)" },
-        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Electrical and Electronic Circuit Lab", room: "713", teacher: "Saidur Rahman (SR)" }
+        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Physics", room: "704", teacher: "Mubtasim Fuad Opee (MFO)", eventType: "Regular Class" },
+        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "SPL", room: "704", teacher: "Poly Bhoumik (PB)", eventType: "Regular Class" },
+        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "EEC Lab", room: "713", teacher: "Saidur Rahman (SR)", eventType: "Regular Class" }
       ],
       3: [
-        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "English", room: "704", teacher: "Sabrina Quadir (SQ)" },
-        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Electrical and Electronic Circuit", room: "704", teacher: "Tanzum Sultana (TS)" },
-        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Physics", room: "704", teacher: "Mubtasim Fuad Opee (MFO)" }
+        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "English", room: "704", teacher: "Sabrina Quadir (SQ)", eventType: "Regular Class" },
+        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "EEC", room: "704", teacher: "Tanzum Sultana (TS)", eventType: "Regular Class" },
+        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Physics", room: "704", teacher: "Mubtasim Fuad Opee (MFO)", eventType: "Regular Class" }
       ]
     }
   },
@@ -93,24 +93,24 @@ const CSE_ROCKS_SCHEDULE = {
     baseRoom: "706",
     days: {
       0: [
-        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Physics", room: "706", teacher: "Md. Parvezur Rahman Mahin (PRM)" },
-        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Calculus", room: "706", teacher: "Md. Imran Hossain (MIH)" },
-        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Electrical and Electronic Circuit", room: "706", teacher: "Saidur Rahman (SR)" }
+        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Physics", room: "706", teacher: "Md. Parvezur Rahman Mahin (PRM)", eventType: "Regular Class" },
+        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Calculus", room: "706", teacher: "Md. Imran Hossain (MIH)", eventType: "Regular Class" },
+        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "EEC", room: "706", teacher: "Saidur Rahman (SR)", eventType: "Regular Class" }
       ],
       1: [
-        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "English", room: "706", teacher: "Farjana Parvin (FP)" },
-        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Calculus", room: "706", teacher: "Md. Imran Hossain (MIH)" },
-        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Electrical and Electronic Circuit Lab", room: "713", teacher: "Saidur Rahman (SR)" }
+        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "English", room: "706", teacher: "Farjana Parvin (FP)", eventType: "Regular Class" },
+        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Calculus", room: "706", teacher: "Md. Imran Hossain (MIH)", eventType: "Regular Class" },
+        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "EEC Lab", room: "713", teacher: "Saidur Rahman (SR)", eventType: "Regular Class" }
       ],
       2: [
-        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Structured Programming Language", room: "706", teacher: "Md. Mushfiqur Rahaman (MMR)" },
-        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Electrical and Electronic Circuit", room: "706", teacher: "Saidur Rahman (SR)" },
-        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Physics", room: "706", teacher: "Md. Parvezur Rahman Mahin (PRM)" }
+        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "SPL", room: "706", teacher: "Md. Mushfiqur Rahaman (MMR)", eventType: "Regular Class" },
+        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "EEC", room: "706", teacher: "Saidur Rahman (SR)", eventType: "Regular Class" },
+        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Physics", room: "706", teacher: "Md. Parvezur Rahman Mahin (PRM)", eventType: "Regular Class" }
       ],
       3: [
-        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "English", room: "706", teacher: "Farjana Parvin (FP)" },
-        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Structured Programming Language", room: "706", teacher: "Md. Mushfiqur Rahaman (MMR)" },
-        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Structured Programming Language Lab", room: "714", teacher: "Md. Mushfiqur Rahaman (MMR)" }
+        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "English", room: "706", teacher: "Farjana Parvin (FP)", eventType: "Regular Class" },
+        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "SPL", room: "706", teacher: "Md. Mushfiqur Rahaman (MMR)", eventType: "Regular Class" },
+        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "SPL Lab", room: "714", teacher: "Md. Mushfiqur Rahaman (MMR)", eventType: "Regular Class" }
       ]
     }
   }
@@ -218,16 +218,18 @@ function renderExpandedClasses(classes, totalMins) {
   }
 
   if (!classes || !classes.length) {
-    listEl.innerHTML = `<div class="today-strip__row"><span>No scheduled classes today</span><span>Sun–Wed Active</span></div>`;
+    listEl.innerHTML = `<div class="today-strip__row"><span>No classes today</span><span>Tap Admin to add Extra/Seminar</span></div>`;
     return;
   }
 
   listEl.innerHTML = classes
     .map((c) => {
       const isNow = totalMins >= c.startM && totalMins < c.endM;
+      const evTag = c.eventType && c.eventType !== "Regular Class" ? ` [${c.eventType}]` : "";
+      const who = c.conductor || c.teacher || "";
       return `
         <div class="today-strip__row ${isNow ? "is-current" : ""}">
-          <span><strong>${c.subject}</strong> • Rm ${c.room}</span>
+          <span><strong>${c.subject}</strong>${evTag} • ${who} • Rm ${c.room}</span>
           <span>${c.time}</span>
         </div>
       `;
@@ -252,15 +254,15 @@ function updateTodayStrip() {
   const dayIdx = now.getDay();
   const totalMins = now.getHours() * 60 + now.getMinutes();
   const secPack = CSE_ROCKS_SCHEDULE[activeHomeSection] || CSE_ROCKS_SCHEDULE.A;
-  const todayClasses = secPack.days[dayIdx] || [];
+  const todayClasses = (secPack.days[dayIdx] || []).filter(c => c.eventType !== "Class Cancelled");
 
   renderExpandedClasses(todayClasses, totalMins);
 
   if (!todayClasses.length) {
     if (dotEl) dotEl.className = "today-strip__dot is-off";
-    statusEl.textContent = `Off Day • Room ${secPack.baseRoom}`;
+    statusEl.textContent = `No Class Today • Room ${secPack.baseRoom}`;
     subjEl.textContent = "No Classes Scheduled Today";
-    if (teacherEl) teacherEl.textContent = "Next schedule starts Sunday at 11:40 AM";
+    if (teacherEl) teacherEl.textContent = "Regular classes: Sun–Wed (11:40 AM) • Extra/Seminar via Admin";
     if (numEl) numEl.textContent = "0";
     if (unitEl) unitEl.textContent = "classes";
     if (fillEl) fillEl.style.width = "0%";
@@ -285,11 +287,13 @@ function updateTodayStrip() {
     const duration = liveCls.endM - liveCls.startM;
     const left = liveCls.endM - totalMins;
     const pct = Math.min(100, Math.max(8, Math.round((elapsed / duration) * 100)));
+    const evLabel = liveCls.eventType && liveCls.eventType !== "Regular Class" ? `${liveCls.eventType} • ` : "";
+    const presenter = liveCls.conductor || liveCls.teacher || "";
 
     if (dotEl) dotEl.className = "today-strip__dot";
-    statusEl.textContent = `Live Now • Room ${liveCls.room}`;
+    statusEl.textContent = `${evLabel}Live Now • Room ${liveCls.room}`;
     subjEl.textContent = liveCls.subject;
-    if (teacherEl) teacherEl.textContent = `${liveCls.teacher} • ${liveCls.time}`;
+    if (teacherEl) teacherEl.textContent = `${presenter} • ${liveCls.time}`;
 
     if (left >= 60) {
       if (numEl) numEl.textContent = `${Math.floor(left / 60)}h ${left % 60}m`;
@@ -304,10 +308,13 @@ function updateTodayStrip() {
 
   if (nextCls) {
     const wait = nextCls.startM - totalMins;
+    const evLabel = nextCls.eventType && nextCls.eventType !== "Regular Class" ? `${nextCls.eventType} • ` : "";
+    const presenter = nextCls.conductor || nextCls.teacher || "";
+
     if (dotEl) dotEl.className = "today-strip__dot is-upcoming";
-    statusEl.textContent = `Upcoming • Room ${nextCls.room}`;
+    statusEl.textContent = `${evLabel}Upcoming • Room ${nextCls.room}`;
     subjEl.textContent = nextCls.subject;
-    if (teacherEl) teacherEl.textContent = `${nextCls.teacher} • ${nextCls.time}`;
+    if (teacherEl) teacherEl.textContent = `${presenter} • ${nextCls.time}`;
 
     if (wait >= 60) {
       if (numEl) numEl.textContent = `${Math.floor(wait / 60)}h ${wait % 60}m`;
@@ -323,7 +330,7 @@ function updateTodayStrip() {
   if (dotEl) dotEl.className = "today-strip__dot is-off";
   statusEl.textContent = `Schedule Completed • Room ${secPack.baseRoom}`;
   subjEl.textContent = "All Classes Completed Today";
-  if (teacherEl) teacherEl.textContent = "Next class day starts at 11:40 AM";
+  if (teacherEl) teacherEl.textContent = `${todayClasses.length} session(s) listed today`;
   if (numEl) numEl.textContent = "Done";
   if (unitEl) unitEl.textContent = "for today";
   if (fillEl) fillEl.style.width = "100%";
@@ -339,6 +346,47 @@ window.toggleHomeRoutineSection = function toggleHomeRoutineSection() {
   localStorage.setItem("cse_rocks_section", activeHomeSection);
   updateTodayStrip();
 };
+
+function applyDbRoutineSlots(dbRoutine) {
+  if (!Array.isArray(dbRoutine) || !dbRoutine.length) return;
+
+  dbRoutine.forEach(slot => {
+    const sec = slot.section === "B" ? "B" : "A";
+    const d = Number(slot.day_index);
+    const evType = slot.event_type || "Regular Class";
+    if (!CSE_ROCKS_SCHEDULE[sec].days[d]) CSE_ROCKS_SCHEDULE[sec].days[d] = [];
+
+    if (evType === "Class Replacement") {
+      CSE_ROCKS_SCHEDULE[sec].days[d] = CSE_ROCKS_SCHEDULE[sec].days[d].filter(
+        item => !(Number(item.startM) === Number(slot.start_m) && Number(item.endM) === Number(slot.end_m))
+      );
+    }
+
+    if (evType === "Class Cancelled") {
+      CSE_ROCKS_SCHEDULE[sec].days[d] = CSE_ROCKS_SCHEDULE[sec].days[d].filter(
+        item => !(Number(item.startM) === Number(slot.start_m) && Number(item.endM) === Number(slot.end_m))
+      );
+      return;
+    }
+
+    CSE_ROCKS_SCHEDULE[sec].days[d].push({
+      startM: Number(slot.start_m),
+      endM: Number(slot.end_m),
+      time: slot.time_label,
+      subject: slot.subject,
+      room: slot.room,
+      teacher: slot.teacher,
+      conductor: slot.conductor || "",
+      eventType: evType
+    });
+  });
+
+  Object.keys(CSE_ROCKS_SCHEDULE).forEach(sec => {
+    Object.keys(CSE_ROCKS_SCHEDULE[sec].days).forEach(d => {
+      CSE_ROCKS_SCHEDULE[sec].days[d].sort((a, b) => a.startM - b.startM);
+    });
+  });
+}
 
 async function syncAllLiveData() {
   buildCombinedFeed(DEFAULT_CSE_NOTICES, DEFAULT_CSE_HOMEWORK);
@@ -360,24 +408,8 @@ async function syncAllLiveData() {
     renderNoticeTicker();
     renderExpandedNotices();
 
-    if (Array.isArray(dbRoutine) && dbRoutine.length) {
-      CSE_ROCKS_SCHEDULE.A.days = {};
-      CSE_ROCKS_SCHEDULE.B.days = {};
-      dbRoutine.forEach(slot => {
-        const sec = slot.section === "B" ? "B" : "A";
-        const d = Number(slot.day_index);
-        if (!CSE_ROCKS_SCHEDULE[sec].days[d]) CSE_ROCKS_SCHEDULE[sec].days[d] = [];
-        CSE_ROCKS_SCHEDULE[sec].days[d].push({
-          startM: Number(slot.start_m),
-          endM: Number(slot.end_m),
-          time: slot.time_label,
-          subject: slot.subject,
-          room: slot.room,
-          teacher: slot.teacher
-        });
-      });
-      updateTodayStrip();
-    }
+    applyDbRoutineSlots(dbRoutine);
+    updateTodayStrip();
   } catch (_) {}
 }
 
