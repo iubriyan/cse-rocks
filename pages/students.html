@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Directory — CSE Rocks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/students.css">
+  <link rel="stylesheet" href="../css/chatbot.css">
+
+  <style>
+    .pro-hero-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #451a03 60%, #d97706 145%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    .pro-hero-banner__eyebrow {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin: 0 0 4px 0;
+    }
+
+    .pro-hero-banner__title {
+      margin: 0 0 4px 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .pro-hero-banner__sub {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #fef3c7;
+    }
+
+    .directory-header-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .directory-search-wrapper {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .directory-search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-sizing: border-box;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .directory-search-input:focus {
+      outline: none;
+      border-color: #d97706;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.16);
+    }
+
+    .directory-count-badge {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1.5px solid #fde68a;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .students-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .student-item-card {
+      position: relative;
+      overflow: hidden;
+      --card-accent: #d97706;
+      --card-soft: #fefce8;
+      --card-border: #fef08a;
+      background: linear-gradient(165deg, #ffffff 0%, var(--card-soft) 100%);
+      border: 1.5px solid var(--card-border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 6px 16px rgba(16, 36, 56, 0.05);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.2s ease;
+    }
+
+    .student-item-card::before {
+      content: "";
+      position: absolute;
+      right: -24px;
+      top: -24px;
+      width: 88px;
+      height: 88px;
+      border-radius: 24px;
+      transform: rotate(16deg);
+      background: rgba(15, 23, 42, 0.05);
+      pointer-events: none;
+    }
+
+    .student-item-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-accent);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.09);
+    }
+
+    .student-tone--amber {
+      --card-accent: #d97706;
+      --card-soft: #fffbeb;
+      --card-border: #fde68a;
+    }
+
+    .student-tone--blue {
+      --card-accent: #0284c7;
+      --card-soft: #f0f7ff;
+      --card-border: #dbeafe;
+    }
+
+    .student-tone--green {
+      --card-accent: #16a34a;
+      --card-soft: #f0fdf4;
+      --card-border: #dcfce7;
+    }
+
+    .student-tone--purple {
+      --card-accent: #7c3aed;
+      --card-soft: #faf5ff;
+      --card-border: #f3e8ff;
+    }
+
+    .student-tone--teal {
+      --card-accent: #0d9488;
+      --card-soft: #f0fdfa;
+      --card-border: #ccfbf1;
+    }
+
+    .student-card-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .student-avatar-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--card-accent);
+      color: #ffffff;
+      font-size: 1.02rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+    }
+
+    .student-card-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .student-card-name {
+      margin: 0 0 5px 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.32;
+      word-break: break-word;
+    }
+
+    .student-card-roll {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--card-accent);
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .student-card-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 10px;
+      border-top: 1px solid rgba(15, 23, 42, 0.07);
+    }
+
+    .btn-use-in-cover {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-use-in-cover:hover {
+      background: var(--card-accent);
+      color: #ffffff;
+      border-color: var(--card-accent);
+    }
+
+    @media (max-width: 600px) {
+      .pro-hero-banner__title {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header"></header>
+
+  <div class="hub-container">
+    <a href="../index.html" class="hub-back-btn" style="text-decoration: none;">&larr; Back to Dashboard</a>
+
+    <div class="hub-panel">
+      <div class="pro-hero-banner">
+        <p class="pro-hero-banner__eyebrow">DIIT CSE 26th Batch • Batch Directory</p>
+        <h1 class="pro-hero-banner__title">CSE 26th Batch Student Directory</h1>
+       
+      </div>
+
+      <div class="directory-header-box">
+        <div class="directory-search-wrapper">
+          <input type="text" id="studentSearch" class="directory-search-input"
+            placeholder="Search by name or roll number..." oninput="filterStudents()" />
+        </div>
+        <span class="directory-count-badge" id="studentTotalCount">Loading...</span>
+      </div>
+
+      <div class="students-card-grid" id="studentCardContainer"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__card">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-badge">🚀 Built for DIITians</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://www.facebook.com/share/1C4VXsD7J7/" target="_blank" rel="noopener"><strong>Say Hello 👋</strong></a>
+          <span class="link-divider">•</span>
+          <a href="https://diit.edu.bd" target="_blank" rel="noopener">DIIT Official Website</a>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <p class="footer-credits">
+          Brain: <a href="https://www.facebook.com/riyan.iftekhar" target="_blank" rel="noopener noreferrer"><strong>Riyan</strong></a>
+          <span class="credit-divider">|</span>
+          Backup Brain: <strong>Al Mama</strong>
+        </p>
+        <p class="footer-copy">&copy; 2026 CSE Rocks. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/students.js"></script>
+  <script src="../js/shared-header.js"></script>
+  <script>
+    const CARD_TONES = [
+      "student-tone--amber",
+      "student-tone--blue",
+      "student-tone--green",
+      "student-tone--purple",
+      "student-tone--teal"
+    ];
+
+    let loadedStudents = [];
+
+    function formatProperName(rawName) {
+      const clean = String(rawName || "").trim().replace(/\s+/g, " ");
+      if (!clean) return "";
+      return clean
+        .toLowerCase()
+        .split(" ")
+        .map((word) => {
+          if (word === "md." || word === "md") return "Md.";
+          if (word === "u.") return "U.";
+          return word.charAt(0).toUpperCase() + word.slice(1);
+        })
+        .join(" ");
+    }
+
+    function extractStudentsFromWindow() {
+      const skippedKeys = new Set([
+        "window", "self", "globalThis", "parent", "top", "frames", "opener",
+        "location", "navigator", "history", "document", "performance", "caches",
+        "localStorage", "sessionStorage", "indexedDB", "crypto", "speechSynthesis"
+      ]);
+
+      for (const key of Object.keys(window)) {
+        if (skippedKeys.has(key)) continue;
+        try {
+          const val = window[key];
+          if (Array.isArray(val) && val.length > 0 && typeof val[0] === "object" && val[0] !== null) {
+            if ("name" in val[0] && ("roll" in val[0] || "id" in val[0])) {
+              return val;
+            }
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    async function loadAllStudents() {
+      const fromWindow = extractStudentsFromWindow();
+      if (fromWindow && fromWindow.length) {
+        loadedStudents = fromWindow;
+        renderStudentCards(loadedStudents);
+        return;
+      }
+
+      try {
+        const res = await fetch("../js/students.js");
+        const text = await res.text();
+        const match = text.match(/\[[\s\S]*\]/);
+        if (match) {
+          const parsed = new Function("return " + match[0])();
+          if (Array.isArray(parsed)) {
+            loadedStudents = parsed;
+            renderStudentCards(loadedStudents);
+            return;
+          }
+        }
+      } catch (_) {}
+
+      loadedStudents = [];
+      renderStudentCards([]);
+    }
+
+    function useInCover(roll, name) {
+      const cleanRoll = String(roll || "").trim();
+      const formattedName = formatProperName(name);
+      const payload = { roll: cleanRoll, name: formattedName };
+
+      try {
+        localStorage.setItem("selectedStudentForCover", JSON.stringify(payload));
+        localStorage.setItem("superDiitianCoverStudent", JSON.stringify(payload));
+        localStorage.setItem("super_diitian_studentName", formattedName);
+        localStorage.setItem("super_diitian_studentId", cleanRoll);
+      } catch (_) {}
+
+      const params = new URLSearchParams({
+        roll: cleanRoll,
+        name: formattedName
+      });
+      window.location.href = `covermaker.html?${params.toString()}`;
+    }
+
+    function renderStudentCards(list = null) {
+      const container = document.getElementById("studentCardContainer");
+      const countBadge = document.getElementById("studentTotalCount");
+      const targetList = Array.isArray(list) ? list : loadedStudents;
+
+      if (countBadge) {
+        countBadge.textContent = `${targetList.length} Students`;
+      }
+
+      if (!container) return;
+
+      if (!targetList.length) {
+        container.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 28px; color: #64748b; font-weight: 600;">
+            No matching student found.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = targetList.map((student, idx) => {
+        const roll = String(student.roll || student.id || "").trim();
+        const displayName = formatProperName(student.name);
+        const initial = displayName.charAt(0) || "S";
+        const toneClass = CARD_TONES[idx % CARD_TONES.length];
+        const safeName = displayName.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+        const safeRoll = roll.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+
+        return `
+          <div class="student-item-card ${toneClass}">
+            <div class="student-card-top">
+              <div class="student-avatar-badge">${initial}</div>
+              <div class="student-card-meta">
+                <h3 class="student-card-name">${displayName}</h3>
+                <span class="student-card-roll">Roll: ${roll}</span>
+              </div>
+            </div>
+            <div class="student-card-actions">
+              <button type="button" class="btn-use-in-cover" onclick="useInCover('${safeRoll}', '${safeName}')">
+                <span>Use in Cover</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function filterStudents() {
+      const input = document.getElementById("studentSearch");
+      const query = (input ? input.value : "").trim().toLowerCase();
+
+      if (!query) {
+        renderStudentCards(loadedStudents);
+        return;
+      }
+
+      const filtered = loadedStudents.filter((student) => {
+        const roll = String(student.roll || student.id || "").toLowerCase();
+        const name = String(student.name || "").toLowerCase();
+        return name.includes(query) || roll.includes(query);
+      });
+
+      renderStudentCards(filtered);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadAllStudents();
+    });
+  </script>
+</body>
+
+</html>
