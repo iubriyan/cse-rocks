@@ -7,99 +7,264 @@
   <title>Notes — CSE Rocks</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/students.css">
+  <link rel="stylesheet" href="../css/chatbot.css">
   <style>
-    .pro-hero-banner {
-      background: linear-gradient(135deg, #0f172a 0%, #115e59 65%, #0d9488 145%);
-      color: #ffffff;
-      border-radius: 20px;
-      padding: 20px 22px;
-      margin-bottom: 18px;
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
-    }
-    .pro-hero-banner__eyebrow {
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #99f6e4;
-      margin: 0 0 4px 0;
-    }
-    .pro-hero-banner__title { margin: 0 0 4px 0; font-size: 1.35rem; font-weight: 800; }
-    .pro-hero-banner__sub { margin: 0; font-size: 0.84rem; color: #ccfbf1; }
-    .pro-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
-    .pro-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pro-pill-btn {
-      border: 1.5px solid #e2e8f0;
-      background: #f8fafc;
-      color: #475569;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .pro-pill-btn.is-active { background: #0d9488; color: #ffffff; border-color: #0d9488; }
-    .pro-search-input {
-      padding: 8px 14px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      min-width: 210px;
-      background: #ffffff;
-    }
-    .pro-card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    @media (max-width: 760px) { .pro-card-grid { grid-template-columns: 1fr; } }
-    .pro-feature-card {
+    .tpl-hero-banner {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
-      border: 1.5px solid #ccfbf1;
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 62%, #0d9488 145%);
+      color: #ffffff;
       border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 6px 16px rgba(16, 36, 56, 0.05);
+      padding: 18px 22px;
+      margin-bottom: 18px;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
     }
-    .pro-card-top { display: flex; align-items: center; gap: 12px; }
-    .pro-icon-badge {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
+
+    .tpl-hero-banner__badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: #ffffff;
+      color: #0f766e;
+      border: 2px solid #99f6e4;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.85rem;
-      color: #ffffff;
-      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+      font-size: 0.92rem;
       flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
     }
-    .pro-card-title { margin: 0 0 4px 0; font-size: 1rem; font-weight: 800; color: #0f172a; }
-    .pro-card-sub { margin: 0; font-size: 0.81rem; color: #475569; line-height: 1.5; }
-    .pro-card-footer {
+
+    .tpl-hero-banner__eyebrow {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #99f6e4;
+      margin: 0 0 3px 0;
+    }
+
+    .tpl-hero-banner__title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .tpl-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tpl-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tpl-pill-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tpl-pill-btn.is-active {
+      background: #0d9488;
+      color: #ffffff;
+      border-color: #0d9488;
+      box-shadow: 0 6px 14px rgba(13, 148, 136, 0.22);
+    }
+
+    .tpl-search-input {
+      padding: 8px 15px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      min-width: 210px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .tpl-search-input:focus {
+      outline: none;
+      border-color: #0d9488;
+    }
+
+    .tpl-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .tpl-card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tpl-archive-card {
+      --tpl-accent: #0d9488;
+      --tpl-soft: #f0fdfa;
+      --tpl-border: #99f6e4;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(165deg, #ffffff 0%, var(--tpl-soft) 100%);
+      border: 1.5px solid var(--tpl-border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tpl-archive-card::before {
+      content: "";
+      position: absolute;
+      right: -28px;
+      top: -28px;
+      width: 104px;
+      height: 104px;
+      border-radius: 28px;
+      transform: rotate(18deg);
+      background: var(--tpl-border);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .tpl-archive-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--tpl-accent);
+      box-shadow: 0 14px 26px rgba(15, 23, 42, 0.09);
+    }
+
+    .tpl-card--teal {
+      --tpl-accent: #0d9488;
+      --tpl-soft: #f0fdfa;
+      --tpl-border: #99f6e4;
+    }
+
+    .tpl-card--blue {
+      --tpl-accent: #2563eb;
+      --tpl-soft: #eff6ff;
+      --tpl-border: #bfdbfe;
+    }
+
+    .tpl-card--violet {
+      --tpl-accent: #7c3aed;
+      --tpl-soft: #f5f3ff;
+      --tpl-border: #ddd6fe;
+    }
+
+    .tpl-card__head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .tpl-card__badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--tpl-accent);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 4px;
+      flex-shrink: 0;
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.14);
+    }
+
+    .tpl-card__title {
+      margin: 0 0 4px 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.32;
+    }
+
+    .tpl-card__sub {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .tpl-card__footer {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
     }
-    .pro-open-btn {
-      background: #0d9488;
+
+    .tpl-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: var(--tpl-accent);
+      border: 1.5px solid var(--tpl-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .tpl-action-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--tpl-accent);
       color: #ffffff;
-      padding: 8px 16px;
+      border: none;
+      padding: 8px 15px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
       text-decoration: none;
+      cursor: pointer;
     }
-    .pro-open-btn.is-muted { background: #e2e8f0; color: #475569; pointer-events: none; }
+
+    .tpl-action-pill.is-muted {
+      background: #e2e8f0;
+      color: #475569;
+      pointer-events: none;
+    }
   </style>
 </head>
 
@@ -107,28 +272,45 @@
   <header class="site-header"></header>
 
   <div class="hub-container">
-    <a href="../index.html" class="hub-back-btn" style="text-decoration: none;">← Back to Dashboard</a>
+    <a href="../index.html" class="hub-back-btn" style="text-decoration: none;">&larr; Back to Dashboard</a>
 
     <div class="hub-panel">
-      <div class="pro-hero-banner">
-        <p class="pro-hero-banner__eyebrow">DIIT CSE 26th Batch • Study Vault</p>
-        <h1 class="pro-hero-banner__title">Class &amp; Lecture Notes</h1>
-        <p class="pro-hero-banner__sub">SPL, EEC, Physics, Calculus ও English-এর প্রয়োজনীয় নোটস ও রিসোর্স</p>
+      <div class="tpl-hero-banner">
+        <div class="tpl-hero-banner__badge">NTS</div>
+        <div>
+          <p class="tpl-hero-banner__eyebrow">DIIT CSE 26th Batch &bull; Study Vault</p>
+          <h1 class="tpl-hero-banner__title">Class &amp; Lecture Notes</h1>
+        </div>
       </div>
 
-      <div class="pro-toolbar">
-        <div class="pro-pills" id="notesSubjectPills"></div>
-        <input type="search" class="pro-search-input" id="notesSearch" placeholder="Search topic or subject..." oninput="renderNotesGrid()">
+      <div class="tpl-toolbar">
+        <div class="tpl-pills" id="notesSubjectPills"></div>
+        <input type="search" class="tpl-search-input" id="notesSearch" placeholder="Search topic or subject..." oninput="renderNotesGrid()">
       </div>
 
-      <div class="pro-card-grid" id="notesGrid"></div>
+      <div class="tpl-card-grid" id="notesGrid"></div>
     </div>
   </div>
 
   <footer class="site-footer">
     <div class="site-footer__card">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-badge">🚀 Built for DIITians</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://www.facebook.com/share/1C4VXsD7J7/" target="_blank" rel="noopener"><strong>Say Hello 👋</strong></a>
+          <span class="link-divider">&bull;</span>
+          <a href="https://diit.edu.bd" target="_blank" rel="noopener">DIIT Official Website</a>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
       <div class="footer-bottom">
-        <p class="footer-credits">Brain: <strong>Riyan</strong> <span class="credit-divider">|</span> Backup Brain: <strong>Al Mama</strong></p>
+        <p class="footer-credits">
+          Brain: <a href="https://www.facebook.com/riyan.iftekhar" target="_blank" rel="noopener noreferrer"><strong>Riyan</strong></a>
+          <span class="credit-divider">|</span>
+          Backup Brain: <strong>Al Mama</strong>
+        </p>
         <p class="footer-copy">&copy; 2026 CSE Rocks. All rights reserved.</p>
       </div>
     </div>
@@ -146,39 +328,48 @@
     ];
 
     const SUB_LIST = ["All", "SPL", "EEC", "Physics", "Calculus", "English"];
+    const TONE_LIST = ["tpl-card--teal", "tpl-card--blue", "tpl-card--violet"];
     let notesItems = [...FALLBACK_NOTES];
     let activeSub = "All";
 
     function renderNotesGrid() {
-      document.getElementById("notesSubjectPills").innerHTML = SUB_LIST.map(s => `
-        <button type="button" class="pro-pill-btn ${activeSub === s ? "is-active" : ""}" onclick="pickSub('${s}')">${s}</button>
+      document.getElementById("notesSubjectPills").innerHTML = SUB_LIST.map((s) => `
+        <button type="button" class="tpl-pill-btn ${activeSub === s ? "is-active" : ""}" onclick="pickSub('${s}')">${s}</button>
       `).join("");
 
       const q = (document.getElementById("notesSearch").value || "").toLowerCase().trim();
-      const filtered = notesItems.filter(n => {
+      const filtered = notesItems.filter((n) => {
         const matchSub = activeSub === "All" || n.subject === activeSub;
-        const matchQ = !q || n.title.toLowerCase().includes(q) || (n.description || "").toLowerCase().includes(q) || n.subject.toLowerCase().includes(q);
+        const matchQ =
+          !q ||
+          n.title.toLowerCase().includes(q) ||
+          (n.description || "").toLowerCase().includes(q) ||
+          n.subject.toLowerCase().includes(q);
         return matchSub && matchQ;
       });
 
-      document.getElementById("notesGrid").innerHTML = filtered.map(n => `
-        <div class="pro-feature-card">
-          <div class="pro-card-top">
-            <div class="pro-icon-badge">${n.subject}</div>
-            <div>
-              <h2 class="pro-card-title">${n.title}</h2>
-              <p class="pro-card-sub">${n.description || ""}</p>
+      document.getElementById("notesGrid").innerHTML = filtered.map((n, idx) => {
+        const tone = TONE_LIST[idx % TONE_LIST.length];
+        const shortBadge = n.subject.length > 6 ? n.subject.slice(0, 4).toUpperCase() : n.subject;
+        return `
+          <div class="tpl-archive-card ${tone}">
+            <div class="tpl-card__head">
+              <div class="tpl-card__badge">${shortBadge}</div>
+              <div>
+                <h2 class="tpl-card__title">${n.title}</h2>
+                <p class="tpl-card__sub">${n.description || ""}</p>
+              </div>
+            </div>
+            <div class="tpl-card__footer">
+              <span class="tpl-status-pill">&bull; ${n.file_url ? "Ready" : "Coming Soon"}</span>
+              ${n.file_url
+                ? `<a href="${n.file_url}" target="_blank" rel="noopener" class="tpl-action-pill">Open &rarr;</a>`
+                : `<span class="tpl-action-pill is-muted">Soon</span>`
+              }
             </div>
           </div>
-          <div class="pro-card-footer">
-            <span style="font-size:0.75rem; font-weight:700; color:#0f766e;">● ${n.file_url ? "Ready" : "Coming Soon"}</span>
-            ${n.file_url
-              ? `<a href="${n.file_url}" target="_blank" rel="noopener" class="pro-open-btn">Open →</a>`
-              : `<span class="pro-open-btn is-muted">Soon</span>`
-            }
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function pickSub(s) {

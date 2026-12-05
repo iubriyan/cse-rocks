@@ -479,9 +479,28 @@
       });
     }
 
+    function syncRoutineSectionTeacher() {
+      const subjEl = document.getElementById("rtSubject");
+      const secEl = document.getElementById("rtSection");
+      const tEl = document.getElementById("rtTeacher");
+      if (!subjEl || !secEl || !tEl) return;
+      const subj = subjEl.value.trim();
+      const sec = secEl.value;
+      if (SUBJECT_TEACHERS[subj]) {
+        tEl.value = SUBJECT_TEACHERS[subj][sec] || SUBJECT_TEACHERS[subj].A;
+      }
+    }
+
     function toMins(hhmm) {
       const [h, m] = hhmm.split(":").map(Number);
       return h * 60 + m;
+    }
+
+    function minsToHhmm(totalMins) {
+      const mVal = Math.max(0, Math.min(1439, Number(totalMins) || 0));
+      const h = Math.floor(mVal / 60);
+      const m = mVal % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
     }
 
     function to12h(hhmm) {
@@ -489,6 +508,13 @@
       const ap = h >= 12 ? "PM" : "AM";
       h = h % 12 || 12;
       return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")} ${ap}`;
+    }
+
+    function toLocalDatetimeInputValue(isoOrDateStr) {
+      const dt = isoOrDateStr ? new Date(isoOrDateStr) : new Date();
+      const safeDt = Number.isNaN(dt.getTime()) ? new Date() : dt;
+      safeDt.setMinutes(safeDt.getMinutes() - safeDt.getTimezoneOffset());
+      return safeDt.toISOString().slice(0, 16);
     }
 
     function renderForm(row = null) {
@@ -522,7 +548,9 @@
           </form>
         `;
       } else if (currentTab === "homework") {
-        const dateVal = row && row.due_iso ? row.due_iso.slice(0, 10) : "";
+        const dueDateVal = row && row.due_iso ? row.due_iso.slice(0, 10) : "";
+        const assignedInputVal = toLocalDatetimeInputValue(row ? (row.assigned_at || row.created_at) : null);
+
         panel.innerHTML = `
           <h3 class="adm-panel__title">${isEdit ? "Edit Home Work" : "Add Home Work"}</h3>
           <div class="adm-chips">
@@ -545,9 +573,15 @@
               <label class="adm-field-lbl">Topic / Task Details</label>
               <input type="text" id="hwTitle" class="adm-input" placeholder="Topic, chapters or instructions" value="${row ? row.title : ""}" required>
             </div>
-            <div>
-              <label class="adm-field-lbl">Due / Submission Date</label>
-              <input type="date" id="hwDate" class="adm-input" value="${dateVal}" required>
+            <div class="adm-row-2">
+              <div>
+                <label class="adm-field-lbl">Given Date &amp; Time (Backdate allowed)</label>
+                <input type="datetime-local" id="hwAssignedAt" class="adm-input" value="${assignedInputVal}" required>
+              </div>
+              <div>
+                <label class="adm-field-lbl">Due / Submission Date</label>
+                <input type="date" id="hwDate" class="adm-input" value="${dueDateVal}" required>
+              </div>
             </div>
             <div class="adm-checks">
               <label><input type="checkbox" id="hwTicker" ${!row || row.show_in_ticker !== false ? "checked" : ""}> Show in Top Running Bar</label>
@@ -588,6 +622,9 @@
           </form>
         `;
       } else {
+        const startVal = row && row.start_m != null ? minsToHhmm(row.start_m) : "11:40";
+        const endVal = row && row.end_m != null ? minsToHhmm(row.end_m) : "12:50";
+
         panel.innerHTML = `
           <h3 class="adm-panel__title">${isEdit ? "Edit Routine / Event" : "Routine, Extra Class & Seminar"}</h3>
           <div class="adm-chips">
@@ -597,7 +634,7 @@
             <div class="adm-row-2">
               <div>
                 <label class="adm-field-lbl">Section</label>
-                <select id="rtSection" class="adm-select">
+                <select id="rtSection" class="adm-select" onchange="syncRoutineSectionTeacher()">
                   <option value="A" ${row && row.section === "A" ? "selected" : ""}>Section A</option>
                   <option value="B" ${row && row.section === "B" ? "selected" : ""}>Section B</option>
                 </select>
@@ -622,11 +659,11 @@
             <div class="adm-row-2">
               <div>
                 <label class="adm-field-lbl">Start Time</label>
-                <input type="time" id="rtStart" class="adm-input" value="11:40" required>
+                <input type="time" id="rtStart" class="adm-input" value="${startVal}" required>
               </div>
               <div>
                 <label class="adm-field-lbl">End Time</label>
-                <input type="time" id="rtEnd" class="adm-input" value="12:50" required>
+                <input type="time" id="rtEnd" class="adm-input" value="${endVal}" required>
               </div>
             </div>
 
@@ -681,6 +718,7 @@
     async function submitHomework(e) {
       e.preventDefault();
       const dateVal = document.getElementById("hwDate").value;
+      const assignedRaw = document.getElementById("hwAssignedAt").value;
       const [yy, mm, dd] = dateVal.split("-");
       const payload = {
         type: document.getElementById("hwType").value,
@@ -688,6 +726,7 @@
         title: document.getElementById("hwTitle").value.trim(),
         date_label: `${parseInt(dd, 10)}.${parseInt(mm, 10)}.${yy.slice(-2)}`,
         due_iso: `${dateVal}T23:59:59`,
+        assigned_at: assignedRaw ? new Date(assignedRaw).toISOString() : new Date().toISOString(),
         show_in_ticker: document.getElementById("hwTicker").checked
       };
       try {

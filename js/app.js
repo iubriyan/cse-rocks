@@ -121,12 +121,14 @@ let isTodayListExpanded = false;
 let isNoticeBoardExpanded = false;
 
 function buildCombinedFeed(noticesList, hwList) {
-  const sortedNotices = [...noticesList].sort((a, b) => Number(Boolean(b.is_urgent ?? b.urgent)) - Number(Boolean(a.is_urgent ?? a.urgent)));
+  const sortedNotices = [...noticesList].sort(
+    (a, b) => Number(Boolean(b.is_urgent ?? b.urgent)) - Number(Boolean(a.is_urgent ?? a.urgent))
+  );
   const feed = [];
 
   sortedNotices.forEach((n, i) => {
-    const isUrgent = Boolean(n.is_urgent ?? n.urgent);
     if (n.show_in_ticker === false) return;
+    const isUrgent = Boolean(n.is_urgent ?? n.urgent);
     feed.push({
       id: n.id || `n-${i}`,
       urgent: isUrgent,
@@ -141,19 +143,21 @@ function buildCombinedFeed(noticesList, hwList) {
 
   hwList.forEach((h, i) => {
     if (h.show_in_ticker === false) return;
+    const hwType = h.type || "Other";
     const dLabel = h.date_label || h.dateLabel || "";
     feed.push({
       id: h.id || `hw-${i}`,
       urgent: false,
-      tickerText: `📌 ${h.type} (${h.subject}) — ${h.title}${dLabel ? ` | Date: ${dLabel}` : ""}`,
-      title: `📌 ${h.type} • ${h.subject}`,
+      tickerText: `📌 ${hwType} (${h.subject}) — ${h.title}${dLabel ? ` | Due: ${dLabel}` : ""}`,
+      title: `📌 ${hwType} • ${h.subject}`,
       lines: [
-        dLabel ? `<strong>Date:</strong> ${dLabel}` : "",
+        dLabel ? `<strong>Due Date:</strong> ${dLabel}` : "",
         h.title
       ].filter(Boolean)
     });
   });
 
+  feed.sort((a, b) => Number(Boolean(b.urgent)) - Number(Boolean(a.urgent)));
   CSE_ROCKS_NOTICE_ITEMS = feed;
 }
 
@@ -167,21 +171,73 @@ function updateHeaderGreeting() {
   else el.textContent = "Good Night 🌙";
 }
 
+function ensureTickerKeyframes() {
+  if (document.getElementById("cseRocksTickerStyle")) return;
+  const style = document.createElement("style");
+  style.id = "cseRocksTickerStyle";
+  style.textContent = `
+    @keyframes cseRocksTickerScroll {
+      0% { transform: translate3d(0%, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    #tsNoticeTrack {
+      display: inline-flex;
+      white-space: nowrap;
+      width: max-content;
+      animation-play-state: running !important;
+    }
+    #tsNoticeTrack .cse-ticker-copy {
+      padding-right: 52px;
+      flex-shrink: 0;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+function restartTickerAnimation(track, fullText) {
+  track.style.animation = "none";
+  track.style.willChange = "transform";
+  void track.offsetWidth;
+
+  const charCount = Math.max(40, fullText.length);
+  const seconds = Math.min(115, Math.max(30, Math.round(charCount * 0.3)));
+  track.style.animation = `cseRocksTickerScroll ${seconds}s linear infinite`;
+}
+
 function renderNoticeTicker() {
   const track = document.getElementById("tsNoticeTrack");
+  const badgeIcon = document.getElementById("tsNoticeBadgeIcon");
   if (!track) return;
-  track.textContent = CSE_ROCKS_NOTICE_ITEMS.map((item) => item.tickerText).join("     •     ");
+
+  ensureTickerKeyframes();
+
+  const hasUrgent = CSE_ROCKS_NOTICE_ITEMS.some((item) => Boolean(item.urgent));
+  if (badgeIcon) {
+    badgeIcon.textContent = hasUrgent ? "🚨" : "⚡";
+  }
+
+  const combinedText = CSE_ROCKS_NOTICE_ITEMS.map((item) => item.tickerText).join("     •     ");
+  track.innerHTML = `<span class="cse-ticker-copy">${combinedText}</span><span class="cse-ticker-copy" aria-hidden="true">${combinedText}</span>`;
+  restartTickerAnimation(track, combinedText);
 }
 
 function renderExpandedNotices() {
   const expandedEl = document.getElementById("tsNoticeExpanded");
   const hintEl = document.getElementById("tsNoticeHint");
   const barEl = document.getElementById("todayNoticeBar");
+  const trackEl = document.getElementById("tsNoticeTrack");
   if (!expandedEl) return;
 
   expandedEl.classList.toggle("is-open", isNoticeBoardExpanded);
   if (barEl) barEl.setAttribute("aria-expanded", String(isNoticeBoardExpanded));
-  if (hintEl) hintEl.textContent = isNoticeBoardExpanded ? "Close ▴" : "Tap to view all ▾";
+  if (hintEl) hintEl.textContent = isNoticeBoardExpanded ? "close ▴" : "view ▾";
+
+  if (trackEl) {
+    trackEl.style.animationPlayState = "running";
+    if (!isNoticeBoardExpanded) {
+      renderNoticeTicker();
+    }
+  }
 
   if (!isNoticeBoardExpanded) {
     expandedEl.innerHTML = "";
@@ -218,7 +274,7 @@ function renderExpandedClasses(classes, totalMins) {
   }
 
   if (!classes || !classes.length) {
-    listEl.innerHTML = `<div class="today-strip__row"><span>No classes today</span><span>Tap Admin to add Extra/Seminar</span></div>`;
+    listEl.innerHTML = `<div class="today-strip__row"><span>No scheduled classes today</span><span>Sun–Wed Active</span></div>`;
     return;
   }
 
@@ -254,15 +310,15 @@ function updateTodayStrip() {
   const dayIdx = now.getDay();
   const totalMins = now.getHours() * 60 + now.getMinutes();
   const secPack = CSE_ROCKS_SCHEDULE[activeHomeSection] || CSE_ROCKS_SCHEDULE.A;
-  const todayClasses = (secPack.days[dayIdx] || []).filter(c => c.eventType !== "Class Cancelled");
+  const todayClasses = (secPack.days[dayIdx] || []).filter((c) => c.eventType !== "Class Cancelled");
 
   renderExpandedClasses(todayClasses, totalMins);
 
   if (!todayClasses.length) {
     if (dotEl) dotEl.className = "today-strip__dot is-off";
-    statusEl.textContent = `No Class Today • Room ${secPack.baseRoom}`;
+    statusEl.textContent = `Off Day • Room ${secPack.baseRoom}`;
     subjEl.textContent = "No Classes Scheduled Today";
-    if (teacherEl) teacherEl.textContent = "Regular classes: Sun–Wed (11:40 AM) • Extra/Seminar via Admin";
+    if (teacherEl) teacherEl.textContent = "Next schedule starts Sunday at 11:40 AM";
     if (numEl) numEl.textContent = "0";
     if (unitEl) unitEl.textContent = "classes";
     if (fillEl) fillEl.style.width = "0%";
@@ -350,23 +406,17 @@ window.toggleHomeRoutineSection = function toggleHomeRoutineSection() {
 function applyDbRoutineSlots(dbRoutine) {
   if (!Array.isArray(dbRoutine) || !dbRoutine.length) return;
 
-  dbRoutine.forEach(slot => {
+  dbRoutine.forEach((slot) => {
     const sec = slot.section === "B" ? "B" : "A";
     const d = Number(slot.day_index);
     const evType = slot.event_type || "Regular Class";
     if (!CSE_ROCKS_SCHEDULE[sec].days[d]) CSE_ROCKS_SCHEDULE[sec].days[d] = [];
 
-    if (evType === "Class Replacement") {
+    if (evType === "Class Replacement" || evType === "Class Cancelled") {
       CSE_ROCKS_SCHEDULE[sec].days[d] = CSE_ROCKS_SCHEDULE[sec].days[d].filter(
-        item => !(Number(item.startM) === Number(slot.start_m) && Number(item.endM) === Number(slot.end_m))
+        (item) => !(Number(item.startM) === Number(slot.start_m) && Number(item.endM) === Number(slot.end_m))
       );
-    }
-
-    if (evType === "Class Cancelled") {
-      CSE_ROCKS_SCHEDULE[sec].days[d] = CSE_ROCKS_SCHEDULE[sec].days[d].filter(
-        item => !(Number(item.startM) === Number(slot.start_m) && Number(item.endM) === Number(slot.end_m))
-      );
-      return;
+      if (evType === "Class Cancelled") return;
     }
 
     CSE_ROCKS_SCHEDULE[sec].days[d].push({
@@ -381,8 +431,8 @@ function applyDbRoutineSlots(dbRoutine) {
     });
   });
 
-  Object.keys(CSE_ROCKS_SCHEDULE).forEach(sec => {
-    Object.keys(CSE_ROCKS_SCHEDULE[sec].days).forEach(d => {
+  Object.keys(CSE_ROCKS_SCHEDULE).forEach((sec) => {
+    Object.keys(CSE_ROCKS_SCHEDULE[sec].days).forEach((d) => {
       CSE_ROCKS_SCHEDULE[sec].days[d].sort((a, b) => a.startM - b.startM);
     });
   });

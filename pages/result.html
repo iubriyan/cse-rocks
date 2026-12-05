@@ -7,65 +7,87 @@
   <title>Result — CSE Rocks</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/students.css">
+  <link rel="stylesheet" href="../css/chatbot.css">
   <style>
-    .pro-hero-banner {
-      background: linear-gradient(135deg, #0f172a 0%, #78350f 65%, #d97706 145%);
+    .tpl-hero-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #78350f 62%, #d97706 145%);
       color: #ffffff;
       border-radius: 20px;
-      padding: 20px 22px;
+      padding: 18px 22px;
       margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
       box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
     }
 
-    .pro-hero-banner__eyebrow {
-      font-size: 0.7rem;
+    .tpl-hero-banner__badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: #ffffff;
+      color: #b45309;
+      border: 2px solid #fde68a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+    }
+
+    .tpl-hero-banner__eyebrow {
+      font-size: 0.68rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #fde68a;
-      margin: 0 0 4px 0;
+      margin: 0 0 3px 0;
     }
 
-    .pro-hero-banner__title {
-      margin: 0 0 4px 0;
-      font-size: 1.35rem;
-      font-weight: 800;
-    }
-
-    .pro-hero-banner__sub {
+    .tpl-hero-banner__title {
       margin: 0;
-      font-size: 0.84rem;
-      color: #fef3c7;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
     }
 
-    .pro-pills {
+    .tpl-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 18px;
     }
 
-    .pro-pill-btn {
-      border: 1.5px solid #e2e8f0;
-      background: #f8fafc;
-      color: #475569;
+    .tpl-pill-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
       padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.18s ease;
     }
 
-    .pro-pill-btn.is-active {
+    .tpl-pill-btn.is-active {
       background: #d97706;
       color: #ffffff;
       border-color: #d97706;
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.22);
     }
 
-    .pro-card-grid {
+    .tpl-card-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
@@ -73,96 +95,152 @@
     }
 
     @media (max-width: 760px) {
-      .pro-card-grid {
+      .tpl-card-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .pro-feature-card {
+    .tpl-archive-card {
+      --tpl-accent: #d97706;
+      --tpl-soft: #fffbeb;
+      --tpl-border: #fde68a;
       position: relative;
       overflow: hidden;
-      background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
-      border: 1.5px solid #fde68a;
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 6px 16px rgba(16, 36, 56, 0.05);
+      background: linear-gradient(165deg, #ffffff 0%, var(--tpl-soft) 100%);
+      border: 1.5px solid var(--tpl-border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .pro-feature-card::before {
+    .tpl-archive-card::before {
       content: "";
       position: absolute;
-      right: -24px;
-      top: -24px;
-      width: 88px;
-      height: 88px;
-      border-radius: 24px;
-      transform: rotate(16deg);
-      background: rgba(217, 119, 6, 0.12);
+      right: -28px;
+      top: -28px;
+      width: 104px;
+      height: 104px;
+      border-radius: 28px;
+      transform: rotate(18deg);
+      background: var(--tpl-border);
+      opacity: 0.5;
       pointer-events: none;
     }
 
-    .pro-card-top {
+    .tpl-archive-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--tpl-accent);
+      box-shadow: 0 14px 26px rgba(15, 23, 42, 0.09);
+    }
+
+    .tpl-card--amber {
+      --tpl-accent: #d97706;
+      --tpl-soft: #fffbeb;
+      --tpl-border: #fde68a;
+    }
+
+    .tpl-card--blue {
+      --tpl-accent: #2563eb;
+      --tpl-soft: #eff6ff;
+      --tpl-border: #bfdbfe;
+    }
+
+    .tpl-card__head {
       position: relative;
       z-index: 1;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .pro-icon-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+    .tpl-card__badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--tpl-accent);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.82rem;
-      color: #ffffff;
-      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 4px;
       flex-shrink: 0;
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.14);
     }
 
-    .pro-card-title {
+    .tpl-card__title {
       margin: 0 0 4px 0;
-      font-size: 1rem;
+      font-size: 1.04rem;
       font-weight: 800;
       color: #0f172a;
+      line-height: 1.32;
     }
 
-    .pro-card-sub {
+    .tpl-card__sub {
       margin: 0;
-      font-size: 0.81rem;
+      font-size: 0.82rem;
+      font-weight: 500;
       color: #475569;
+      line-height: 1.5;
     }
 
-    .pro-open-btn {
+    .tpl-card__footer {
       position: relative;
       z-index: 1;
-      background: #d97706;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .tpl-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: var(--tpl-accent);
+      border: 1.5px solid var(--tpl-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .tpl-action-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--tpl-accent);
       color: #ffffff;
-      padding: 8px 16px;
+      border: none;
+      padding: 8px 15px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
       text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      width: fit-content;
+      cursor: pointer;
     }
 
     .gpa-box {
-      background: #f8fafc;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 16px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(165deg, #ffffff 0%, #fffbeb 100%);
+      border: 1.5px solid #fde68a;
+      border-radius: 22px;
+      padding: 18px;
       box-sizing: border-box;
       width: 100%;
-      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
     }
 
     .gpa-row {
@@ -179,7 +257,7 @@
       padding: 9px 11px;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
-      font-family: inherit;
+      font-family: 'Inter', sans-serif;
       font-size: 0.85rem;
       background: #ffffff;
       color: #0f172a;
@@ -232,21 +310,23 @@
   <header class="site-header"></header>
 
   <div class="hub-container">
-    <a href="../index.html" class="hub-back-btn" style="text-decoration: none;">← Back to Dashboard</a>
+    <a href="../index.html" class="hub-back-btn" style="text-decoration: none;">&larr; Back to Dashboard</a>
 
     <div class="hub-panel">
-      <div class="pro-hero-banner">
-        <p class="pro-hero-banner__eyebrow">DIIT CSE 26th Batch • Academic Results</p>
-        <h1 class="pro-hero-banner__title">DIIT &amp; NU Exam Results</h1>
-        <p class="pro-hero-banner__sub">ভার্সিটি এক্সাম ও NU রেজাল্ট স্ট্যাটাস এবং Instant GPA/CGPA ক্যালকুলেটর</p>
+      <div class="tpl-hero-banner">
+        <div class="tpl-hero-banner__badge">RES</div>
+        <div>
+          <p class="tpl-hero-banner__eyebrow">DIIT CSE 26th Batch &bull; Academic Results</p>
+          <h1 class="tpl-hero-banner__title">DIIT &amp; NU Exam Results</h1>
+        </div>
       </div>
 
-      <div class="pro-pills">
-        <button type="button" class="pro-pill-btn is-active" id="btnDiit" onclick="setResTab('diit')">DIIT Exam Result</button>
-        <button type="button" class="pro-pill-btn" id="btnNu" onclick="setResTab('nu')">NU Exam Result</button>
+      <div class="tpl-pills">
+        <button type="button" class="tpl-pill-btn is-active" id="btnDiit" onclick="setResTab('diit')">DIIT Exam Result</button>
+        <button type="button" class="tpl-pill-btn" id="btnNu" onclick="setResTab('nu')">NU Exam Result</button>
       </div>
 
-      <div class="pro-card-grid" id="resCardsGrid"></div>
+      <div class="tpl-card-grid" id="resCardsGrid"></div>
 
       <div class="gpa-box">
         <h2 style="margin: 0 0 12px 0; font-size: 1.05rem; font-weight: 800; color: #0f172a;">
@@ -254,7 +334,7 @@
         </h2>
         <div id="gpaRows"></div>
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px;">
-          <button type="button" class="pro-pill-btn" style="margin-bottom: 0;" onclick="addGpaRow()">+ Add Course</button>
+          <button type="button" class="tpl-pill-btn" style="margin-bottom: 0;" onclick="addGpaRow()">+ Add Course</button>
           <strong style="font-size: 1rem; color: #0f172a;" id="gpaOutput">Calculated GPA: 0.00</strong>
         </div>
       </div>
@@ -269,7 +349,7 @@
         </div>
         <div class="footer-links">
           <a href="https://www.facebook.com/share/1C4VXsD7J7/" target="_blank" rel="noopener"><strong>Say Hello 👋</strong></a>
-          <span class="link-divider">•</span>
+          <span class="link-divider">&bull;</span>
           <a href="https://diit.edu.bd" target="_blank" rel="noopener">DIIT Official Website</a>
         </div>
       </div>
@@ -288,13 +368,13 @@
   <script src="../js/shared-header.js"></script>
   <script>
     const DIIT_RES_CARDS = [
-      { badge: "CT", title: "1st Semester Class Test / Quiz", sub: "SPL, EEC, Physics, Calculus, English • Status: Pending" },
-      { badge: "LAB", title: "Lab Assessment (SPL & EEC)", sub: "Room 714 & 713 Lab Evaluation • Status: Upcoming" }
+      { badge: "CT", status: "Pending", title: "1st Semester Class Test / Quiz", sub: "SPL, EEC, Physics, Calculus, English", tone: "tpl-card--amber" },
+      { badge: "LAB", status: "Upcoming", title: "Lab Assessment (SPL & EEC)", sub: "Room 714 & 713 Lab Evaluation", tone: "tpl-card--blue" }
     ];
 
     const NU_RES_CARDS = [
-      { badge: "NU", title: "B.Sc. (Hons.) in CSE — 1st Sem", sub: "National University Result • Status: Not Published Yet", link: "http://results.nu.ac.bd/" },
-      { badge: "PORTAL", title: "NU Official Result Server", sub: "Roll & Registration দিয়ে রেজাল্ট যাচাই করুন", link: "http://results.nu.ac.bd/" }
+      { badge: "NU", status: "Not Published", title: "B.Sc. (Hons.) in CSE — 1st Sem", sub: "National University Result Portal", link: "http://results.nu.ac.bd/", tone: "tpl-card--amber" },
+      { badge: "SRV", status: "Official Link", title: "NU Official Result Server", sub: "Roll & Registration দিয়ে রেজাল্ট যাচাই করুন", link: "http://results.nu.ac.bd/", tone: "tpl-card--blue" }
     ];
 
     function setResTab(tab) {
@@ -302,16 +382,22 @@
       document.getElementById("btnNu").classList.toggle("is-active", tab === "nu");
 
       const list = tab === "diit" ? DIIT_RES_CARDS : NU_RES_CARDS;
-      document.getElementById("resCardsGrid").innerHTML = list.map(c => `
-        <div class="pro-feature-card">
-          <div class="pro-card-top">
-            <div class="pro-icon-badge">${c.badge}</div>
+      document.getElementById("resCardsGrid").innerHTML = list.map((c) => `
+        <div class="tpl-archive-card ${c.tone}">
+          <div class="tpl-card__head">
+            <div class="tpl-card__badge">${c.badge}</div>
             <div>
-              <h2 class="pro-card-title">${c.title}</h2>
-              <p class="pro-card-sub">${c.sub}</p>
+              <h2 class="tpl-card__title">${c.title}</h2>
+              <p class="tpl-card__sub">${c.sub}</p>
             </div>
           </div>
-          ${c.link ? `<a href="${c.link}" target="_blank" rel="noopener" class="pro-open-btn">Open →</a>` : ""}
+          <div class="tpl-card__footer">
+            <span class="tpl-status-pill">&bull; ${c.status}</span>
+            ${c.link
+              ? `<a href="${c.link}" target="_blank" rel="noopener" class="tpl-action-pill">Open &rarr;</a>`
+              : `<span class="tpl-status-pill">1st Sem</span>`
+            }
+          </div>
         </div>
       `).join("");
     }
@@ -320,7 +406,7 @@
       const rows = document.querySelectorAll(".gpa-row");
       let totalPts = 0;
       let totalCr = 0;
-      rows.forEach(r => {
+      rows.forEach((r) => {
         const cr = parseFloat(r.querySelector(".gpa-cr").value) || 0;
         const gp = parseFloat(r.querySelector(".gpa-gp").value) || 0;
         if (cr > 0) {
