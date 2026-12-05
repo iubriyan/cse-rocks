@@ -1,4 +1,5 @@
 User-agent: *
-Allow: /
+Allow: /$
+Disallow: /pages/
 
 Sitemap: https://cserocks.riyan.bd/sitemap.xml

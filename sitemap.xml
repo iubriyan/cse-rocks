@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://cserocks.riyan.bd/</loc></url>
-  <url><loc>https://cserocks.riyan.bd/pages/home-work.html</loc></url>
-  <url><loc>https://cserocks.riyan.bd/pages/notification.html</loc></url>
-  <url><loc>https://cserocks.riyan.bd/pages/notes.html</loc></url>
-  <url><loc>https://cserocks.riyan.bd/pages/result.html</loc></url>
+  <url>
+    <loc>https://cserocks.riyan.bd/</loc>
+    <priority>1.0</priority>
+  </url>
 </urlset>
