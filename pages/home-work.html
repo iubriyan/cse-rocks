@@ -36,8 +36,42 @@
       margin-bottom: 18px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 16px;
       box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    .tpl-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .tpl-sec-switcher {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .tpl-sec-btn {
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tpl-sec-btn.is-active {
+      background: #ffffff;
+      color: #0f172a;
     }
 
     .tpl-hero-banner__badge {
@@ -98,6 +132,16 @@
       color: #ffffff;
       border-color: #2563eb;
       box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+    }
+
+    .tpl-section-heading {
+      margin: 22px 0 12px 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .tpl-card-grid {
@@ -175,11 +219,12 @@
       box-shadow: 0 10px 24px rgba(220, 38, 38, 0.14);
     }
 
-    .tpl-archive-card.is-done {
+    .tpl-archive-card.is-done,
+    .tpl-archive-card.is-expired {
       --tpl-accent: #64748b;
       --tpl-soft: #f1f5f9;
       --tpl-border: #cbd5e1;
-      opacity: 0.68;
+      opacity: 0.72;
       filter: grayscale(0.75);
       box-shadow: none;
     }
@@ -226,7 +271,7 @@
       font-size: 0.84rem;
       font-weight: 600;
       color: #475569;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .tpl-card__dates {
@@ -334,10 +379,16 @@
 
     <div class="hub-panel">
       <div class="tpl-hero-banner">
-        <div class="tpl-hero-banner__badge">HW</div>
-        <div>
-          <p class="tpl-hero-banner__eyebrow">DIIT CSE 26th Batch &bull; Task Archive</p>
-          <h1 class="tpl-hero-banner__title">Home Work &amp; Deadlines</h1>
+        <div class="tpl-hero-left">
+          <div class="tpl-hero-banner__badge">HW</div>
+          <div>
+            <p class="tpl-hero-banner__eyebrow">DIIT CSE 26th Batch &bull; Task Archive</p>
+            <h1 class="tpl-hero-banner__title">Home Work &amp; Deadlines</h1>
+          </div>
+        </div>
+        <div class="tpl-sec-switcher" role="group" aria-label="Select Section">
+          <button type="button" class="tpl-sec-btn" id="hwSecBtnA" onclick="setHwSection('A')">Sec A</button>
+          <button type="button" class="tpl-sec-btn" id="hwSecBtnB" onclick="setHwSection('B')">Sec B</button>
         </div>
       </div>
 
@@ -346,10 +397,18 @@
         <button type="button" class="tpl-pill-btn" onclick="setHwFilter('Presentation')">Presentation</button>
         <button type="button" class="tpl-pill-btn" onclick="setHwFilter('Assignment')">Assignment</button>
         <button type="button" class="tpl-pill-btn" onclick="setHwFilter('Lab Report')">Lab Report</button>
+        <button type="button" class="tpl-pill-btn" onclick="setHwFilter('Quiz')">Quiz</button>
+        <button type="button" class="tpl-pill-btn" onclick="setHwFilter('Class Test')">Class Test</button>
         <button type="button" class="tpl-pill-btn" onclick="setHwFilter('Other')">Other</button>
       </div>
 
+      <h2 class="tpl-section-heading">📌 Active &amp; Upcoming Tasks</h2>
       <div class="tpl-card-grid" id="hwGrid"></div>
+
+      <div id="hwExpiredWrap" style="display:none; margin-top:26px; padding-top:18px; border-top:2px dashed #e2e8f0;">
+        <h2 class="tpl-section-heading">🗃️ Expired Tasks</h2>
+        <div class="tpl-card-grid" id="hwExpiredGrid"></div>
+      </div>
     </div>
   </div>
 
@@ -383,47 +442,52 @@
     const FALLBACK_HW = [
       {
         id: "def-1",
+        section: "A",
         type: "Lab Report",
         subject: "EEC Lab",
         title: "Determination of Characteristic Curve of a Diode",
-        date_label: "8.12.26",
-        due_iso: "2026-12-08T23:59:59",
+        date_label: "8.12.26 (02:30 PM)",
+        due_iso: "2026-12-08T14:30:00",
         assigned_at: "2026-12-01T12:00:00"
       },
       {
         id: "def-2",
+        section: "A",
         type: "Assignment",
         subject: "SPL",
         title: "Chapter 1, 2, 3, 4 — Last 5 years all board question",
-        date_label: "8.12.26",
-        due_iso: "2026-12-08T23:59:59",
+        date_label: "8.12.26 (11:40 AM)",
+        due_iso: "2026-12-08T11:40:00",
         assigned_at: "2026-12-02T11:40:00"
       },
       {
         id: "def-3",
+        section: "A",
         type: "Presentation",
         subject: "English & Physics",
         title: "Presentation on assigned English & Physics topics",
-        date_label: "9.12.26",
-        due_iso: "2026-12-09T23:59:59",
+        date_label: "9.12.26 (02:30 PM)",
+        due_iso: "2026-12-09T14:30:00",
         assigned_at: "2026-12-03T14:30:00"
       },
       {
         id: "def-4",
+        section: "A",
         type: "Assignment",
         subject: "Physics",
         title: "Suggestion Question solve and submit",
-        date_label: "15.12.26",
-        due_iso: "2026-12-15T23:59:59",
+        date_label: "15.12.26 (11:40 AM)",
+        due_iso: "2026-12-15T11:40:00",
         assigned_at: "2026-12-04T12:00:00"
       },
       {
         id: "def-5",
+        section: "A",
         type: "Assignment",
         subject: "English",
         title: "2 & 3 No question of last 10 years",
-        date_label: "23.12.26",
-        due_iso: "2026-12-23T23:59:59",
+        date_label: "23.12.26 (02:30 PM)",
+        due_iso: "2026-12-23T14:30:00",
         assigned_at: "2026-12-05T10:00:00"
       }
     ];
@@ -434,6 +498,31 @@
 
     let hwItems = [...FALLBACK_HW];
     let hwFilter = "All";
+    let activeHwSection = localStorage.getItem("cse_rocks_section") || "A";
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatMultilineHtml(str) {
+      return escapeHtml(str ?? "").replace(/\r?\n/g, "<br>");
+    }
+
+    function setHwSection(sec) {
+      activeHwSection = sec === "B" ? "B" : "A";
+      localStorage.setItem("cse_rocks_section", activeHwSection);
+      syncSectionButtons();
+      renderHwGrid();
+    }
+
+    function syncSectionButtons() {
+      document.getElementById("hwSecBtnA")?.classList.toggle("is-active", activeHwSection === "A");
+      document.getElementById("hwSecBtnB")?.classList.toggle("is-active", activeHwSection === "B");
+    }
 
     function getDoneIds() {
       try {
@@ -479,7 +568,7 @@
       }
       const diffMs = dueMs - now;
       if (diffMs <= 0) {
-        return { dueMs, diffMs, label: "Deadline Over", oneDayWarning: false, passed: true };
+        return { dueMs, diffMs, label: "Time Over", oneDayWarning: false, passed: true };
       }
       const minsTotal = Math.floor(diffMs / 60000);
       const d = Math.floor(minsTotal / 1440);
@@ -512,9 +601,72 @@
       renderHwGrid();
     }
 
+    function buildCardHtml({ item, key, dl, isDone }, idx, isExpiredSection = false) {
+      const tag =
+        item.type === "Presentation" ? "PRE" :
+        item.type === "Lab Report" ? "LAB" :
+        item.type === "Quiz" ? "QUZ" :
+        item.type === "Class Test" ? "CT" :
+        item.type === "Other" ? "OTH" : "ASN";
+
+      const toneClass = isDone
+        ? "is-done"
+        : isExpiredSection
+          ? "is-expired"
+          : dl.oneDayWarning
+            ? "tpl-card--warning"
+            : TONE_CLASSES[idx % TONE_CLASSES.length];
+
+      const givenStr = formatGivenDate(item);
+      const isDetailOpen = openDetailsSet.has(key);
+
+      return `
+        <div class="tpl-archive-card ${toneClass}">
+          <div class="tpl-card__head">
+            <div class="tpl-card__badge">${tag}</div>
+            <div>
+              <h3 class="tpl-card__subject">${escapeHtml(item.subject)}</h3>
+              <p class="tpl-card__sub">${escapeHtml(item.type)} &bull; ${formatMultilineHtml(item.title)}</p>
+            </div>
+          </div>
+
+          <div class="tpl-card__dates">
+            <span>Given: <strong>${escapeHtml(givenStr)}</strong></span>
+            <span>Due: <strong>${escapeHtml(item.date_label || "")}</strong></span>
+          </div>
+
+          <div class="tpl-detail-note ${isDetailOpen ? "is-open" : ""}">
+            <strong>Section:</strong> Sec ${escapeHtml(item.section || activeHwSection)}<br>
+            <strong>Subject:</strong> ${escapeHtml(item.subject)}<br>
+            <strong>Category:</strong> ${escapeHtml(item.type)}<br>
+            <strong>Given On:</strong> ${escapeHtml(givenStr)}<br>
+            <strong>Deadline:</strong> ${escapeHtml(item.date_label || "—")}<br>
+            <strong>Details:</strong><br>${formatMultilineHtml(item.title)}
+          </div>
+
+          <div class="tpl-card__footer">
+            <span class="tpl-status-pill">${isDone ? "Completed" : dl.label}</span>
+            <div class="tpl-btn-group">
+              <button type="button" class="tpl-done-btn ${isDone ? "is-checked" : ""}" onclick="toggleMarkDone('${escapeHtml(key)}', event)">
+                ${isDone ? "Done ✓" : "Mark as Done"}
+              </button>
+              <button type="button" class="tpl-action-pill" onclick="toggleDetail('${escapeHtml(key)}')">
+                ${isDetailOpen ? "Hide" : "Details →"}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderHwGrid() {
+      syncSectionButtons();
       const doneSet = getDoneIds();
-      const filtered = hwFilter === "All" ? [...hwItems] : hwItems.filter((x) => x.type === hwFilter);
+      const filtered = hwItems.filter((x) => {
+        const secOk = !x.section || x.section === activeHwSection;
+        const typeOk = hwFilter === "All" || x.type === hwFilter;
+        return secOk && typeOk;
+      });
 
       const enriched = filtered.map((item, i) => {
         const key = getItemKey(item, i);
@@ -523,65 +675,31 @@
         return { item, key, dl, isDone };
       });
 
-      enriched.sort((a, b) => {
+      const activeList = enriched.filter((x) => !x.dl.passed);
+      const expiredList = enriched.filter((x) => x.dl.passed);
+
+      activeList.sort((a, b) => {
         if (a.isDone !== b.isDone) return a.isDone ? 1 : -1;
         if (a.dl.oneDayWarning !== b.dl.oneDayWarning) return a.dl.oneDayWarning ? -1 : 1;
-        if (a.dl.passed !== b.dl.passed) return a.dl.passed ? 1 : -1;
         return a.dl.dueMs - b.dl.dueMs;
       });
 
-      document.getElementById("hwGrid").innerHTML = enriched.map(({ item, key, dl, isDone }, idx) => {
-        const tag =
-          item.type === "Presentation" ? "PRE" :
-          item.type === "Lab Report" ? "LAB" :
-          item.type === "Other" ? "OTH" : "ASN";
+      expiredList.sort((a, b) => b.dl.dueMs - a.dl.dueMs);
 
-        const toneClass = isDone
-          ? "is-done"
-          : dl.oneDayWarning
-            ? "tpl-card--warning"
-            : TONE_CLASSES[idx % TONE_CLASSES.length];
+      const gridEl = document.getElementById("hwGrid");
+      gridEl.innerHTML = activeList.length
+        ? activeList.map((entry, idx) => buildCardHtml(entry, idx, false)).join("")
+        : `<p style="color:#64748b; font-size:0.86rem;">No active tasks in Section ${activeHwSection}.</p>`;
 
-        const givenStr = formatGivenDate(item);
-        const isDetailOpen = openDetailsSet.has(key);
-
-        return `
-          <div class="tpl-archive-card ${toneClass}">
-            <div class="tpl-card__head">
-              <div class="tpl-card__badge">${tag}</div>
-              <div>
-                <h2 class="tpl-card__subject">${item.subject}</h2>
-                <p class="tpl-card__sub">${item.type} &bull; ${item.title}</p>
-              </div>
-            </div>
-
-            <div class="tpl-card__dates">
-              <span>Given: <strong>${givenStr}</strong></span>
-              <span>Due: <strong>${item.date_label || ""}</strong></span>
-            </div>
-
-            <div class="tpl-detail-note ${isDetailOpen ? "is-open" : ""}">
-              <strong>Subject:</strong> ${item.subject}<br>
-              <strong>Category:</strong> ${item.type}<br>
-              <strong>Given On:</strong> ${givenStr}<br>
-              <strong>Deadline:</strong> ${item.date_label || "—"}<br>
-              <strong>Details:</strong> ${item.title}
-            </div>
-
-            <div class="tpl-card__footer">
-              <span class="tpl-status-pill">${isDone ? "Completed" : dl.label}</span>
-              <div class="tpl-btn-group">
-                <button type="button" class="tpl-done-btn ${isDone ? "is-checked" : ""}" onclick="toggleMarkDone('${key}', event)">
-                  ${isDone ? "Done ✓" : "Mark as Done"}
-                </button>
-                <button type="button" class="tpl-action-pill" onclick="toggleDetail('${key}')">
-                  ${isDetailOpen ? "Hide" : "Details →"}
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
+      const expWrap = document.getElementById("hwExpiredWrap");
+      const expGrid = document.getElementById("hwExpiredGrid");
+      if (expiredList.length) {
+        expWrap.style.display = "block";
+        expGrid.innerHTML = expiredList.map((entry, idx) => buildCardHtml(entry, idx, true)).join("");
+      } else {
+        expWrap.style.display = "none";
+        expGrid.innerHTML = "";
+      }
     }
 
     function setHwFilter(f) {

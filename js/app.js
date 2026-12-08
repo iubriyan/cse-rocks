@@ -5,6 +5,7 @@
 const DEFAULT_CSE_NOTICES = [
   {
     id: "form-fillup",
+    section: "ALL",
     urgent: true,
     show_in_ticker: true,
     title: "জরুরি নোটিশ — ফর্ম ফিলাপ",
@@ -16,47 +17,52 @@ const DEFAULT_CSE_NOTICES = [
 const DEFAULT_CSE_HOMEWORK = [
   {
     id: "hw-1",
+    section: "A",
     type: "Presentation",
     subject: "English & Physics",
     title: "Presentation — Subjects: English & Physics",
-    date_label: "9.12.26",
-    due_iso: "2026-12-09T23:59:59",
+    date_label: "9.12.26 (02:30 PM)",
+    due_iso: "2026-12-09T14:30:00",
     show_in_ticker: true
   },
   {
     id: "hw-2",
+    section: "A",
     type: "Assignment",
     subject: "SPL",
     title: "SPL Assignment — Chapter 1, 2, 3, 4 (Last 5 years all board question)",
-    date_label: "8.12.26",
-    due_iso: "2026-12-08T23:59:59",
+    date_label: "8.12.26 (11:40 AM)",
+    due_iso: "2026-12-08T11:40:00",
     show_in_ticker: true
   },
   {
     id: "hw-3",
+    section: "A",
     type: "Lab Report",
-    subject: "EEC",
+    subject: "EEC Lab",
     title: "EEC Lab Report — Determination of Characteristic Curve of a Diode",
-    date_label: "8.12.26",
-    due_iso: "2026-12-08T23:59:59",
+    date_label: "8.12.26 (02:30 PM)",
+    due_iso: "2026-12-08T14:30:00",
     show_in_ticker: true
   },
   {
     id: "hw-4",
+    section: "A",
     type: "Assignment",
     subject: "Physics",
     title: "Physics Assignment — Suggestion Question",
-    date_label: "15.12.2026",
-    due_iso: "2026-12-15T23:59:59",
+    date_label: "15.12.26 (11:40 AM)",
+    due_iso: "2026-12-15T11:40:00",
     show_in_ticker: true
   },
   {
     id: "hw-5",
+    section: "A",
     type: "Assignment",
     subject: "English",
     title: "English Assignment — 2 & 3 No question of last 10 years",
-    date_label: "23.12.26",
-    due_iso: "2026-12-23T23:59:59",
+    date_label: "23.12.26 (02:30 PM)",
+    due_iso: "2026-12-23T14:30:00",
     show_in_ticker: true
   }
 ];
@@ -119,9 +125,32 @@ const CSE_ROCKS_SCHEDULE = {
 let activeHomeSection = localStorage.getItem("cse_rocks_section") || "A";
 let isTodayListExpanded = false;
 let isNoticeBoardExpanded = false;
+let latestDbRoutineRows = [];
+let loadedNoticesCache = [...DEFAULT_CSE_NOTICES];
+let loadedHwCache = [...DEFAULT_CSE_HOMEWORK];
+
+function getDayOverridesForSection(sec, dayIdx) {
+  return (latestDbRoutineRows || []).filter(
+    (r) => (r.section || "A") === sec && Number(r.day_index) === Number(dayIdx)
+  );
+}
+
+function getDisplayedOverrideSlot(sec, dayIdx, totalMins) {
+  const dayRows = getDayOverridesForSection(sec, dayIdx).filter((r) => Boolean(r.show_in_display));
+  if (!dayRows.length) return null;
+
+  const activeNow = dayRows.find((r) => totalMins >= Number(r.start_m) && totalMins < Number(r.end_m));
+  if (activeNow) return activeNow;
+
+  const upcoming = dayRows.find((r) => totalMins < Number(r.start_m));
+  return upcoming || dayRows[dayRows.length - 1];
+}
 
 function buildCombinedFeed(noticesList, hwList) {
-  const sortedNotices = [...noticesList].sort(
+  const filteredNotices = (noticesList || []).filter(
+    (n) => !n.section || n.section === "ALL" || n.section === activeHomeSection
+  );
+  const sortedNotices = [...filteredNotices].sort(
     (a, b) => Number(Boolean(b.is_urgent ?? b.urgent)) - Number(Boolean(a.is_urgent ?? a.urgent))
   );
   const feed = [];
@@ -132,27 +161,29 @@ function buildCombinedFeed(noticesList, hwList) {
     feed.push({
       id: n.id || `n-${i}`,
       urgent: isUrgent,
-      tickerText: `${isUrgent ? "🚨 URGENT:" : "🔔 Notice:"} ${n.title}${n.deadline ? ` (Last Date: ${n.deadline})` : ""} — ${n.body}`,
+      tickerText: `${isUrgent ? "🚨 URGENT:" : "🔔 Notice:"} ${n.title}${n.deadline ? ` (Last Date: ${n.deadline})` : ""} — ${String(n.body || "").replace(/\r?\n/g, " ")}`,
       title: `${isUrgent ? "🚨" : "🔔"} ${n.title}`,
       lines: [
         n.deadline ? `<strong>Last Date:</strong> ${n.deadline}` : "",
-        n.body
+        String(n.body || "").replace(/\r?\n/g, "<br>")
       ].filter(Boolean)
     });
   });
 
-  hwList.forEach((h, i) => {
+  const filteredHw = (hwList || []).filter((h) => !h.section || h.section === activeHomeSection);
+
+  filteredHw.forEach((h, i) => {
     if (h.show_in_ticker === false) return;
     const hwType = h.type || "Other";
     const dLabel = h.date_label || h.dateLabel || "";
     feed.push({
       id: h.id || `hw-${i}`,
       urgent: false,
-      tickerText: `📌 ${hwType} (${h.subject}) — ${h.title}${dLabel ? ` | Due: ${dLabel}` : ""}`,
+      tickerText: `📌 ${hwType} (${h.subject}) — ${String(h.title || "").replace(/\r?\n/g, " ")}${dLabel ? ` | Due: ${dLabel}` : ""}`,
       title: `📌 ${hwType} • ${h.subject}`,
       lines: [
         dLabel ? `<strong>Due Date:</strong> ${dLabel}` : "",
-        h.title
+        String(h.title || "").replace(/\r?\n/g, "<br>")
       ].filter(Boolean)
     });
   });
@@ -189,6 +220,32 @@ function ensureTickerKeyframes() {
     #tsNoticeTrack .cse-ticker-copy {
       padding-right: 52px;
       flex-shrink: 0;
+    }
+    .today-strip__sec-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      gap: 2px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.45);
+      cursor: pointer;
+    }
+    .cse-sec-seg {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      transition: all 0.15s ease;
+    }
+    .cse-sec-seg.is-active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+    }
+    .today-notice-expanded.is-open {
+      display: block !important;
     }
   `;
   document.head.appendChild(style);
@@ -229,14 +286,12 @@ function renderExpandedNotices() {
   if (!expandedEl) return;
 
   expandedEl.classList.toggle("is-open", isNoticeBoardExpanded);
+  expandedEl.style.display = isNoticeBoardExpanded ? "block" : "none";
   if (barEl) barEl.setAttribute("aria-expanded", String(isNoticeBoardExpanded));
   if (hintEl) hintEl.textContent = isNoticeBoardExpanded ? "close ▴" : "view ▾";
 
   if (trackEl) {
     trackEl.style.animationPlayState = "running";
-    if (!isNoticeBoardExpanded) {
-      renderNoticeTicker();
-    }
   }
 
   if (!isNoticeBoardExpanded) {
@@ -263,6 +318,16 @@ window.toggleNoticeBoardExpand = function toggleNoticeBoardExpand() {
   renderExpandedNotices();
 };
 
+function applySingleStripTheme(modeOrNull) {
+  const card = document.getElementById("todayStripCard");
+  if (!card) return;
+  card.classList.remove("is-display-seminar", "is-display-cancelled", "is-display-hold", "is-display-extra");
+  if (modeOrNull === "Seminar") card.classList.add("is-display-seminar");
+  else if (modeOrNull === "Class Cancelled") card.classList.add("is-display-cancelled");
+  else if (modeOrNull === "Class Hold") card.classList.add("is-display-hold");
+  else if (modeOrNull === "Extra Class") card.classList.add("is-display-extra");
+}
+
 function renderExpandedClasses(classes, totalMins) {
   const listEl = document.getElementById("tsDayClassesList");
   if (!listEl) return;
@@ -281,11 +346,16 @@ function renderExpandedClasses(classes, totalMins) {
   listEl.innerHTML = classes
     .map((c) => {
       const isNow = totalMins >= c.startM && totalMins < c.endM;
+      const isCancelled = c.eventType === "Class Cancelled";
       const evTag = c.eventType && c.eventType !== "Regular Class" ? ` [${c.eventType}]` : "";
-      const who = c.conductor || c.teacher || "";
+      const reasonTag = c.conductor ? ` (${c.conductor})` : "";
+      const who = c.teacher || "";
+      const label = isCancelled
+        ? `${c.subject} Class Cancelled${reasonTag}`
+        : `<strong>${c.subject}</strong>${evTag}${reasonTag}${who ? ` • ${who}` : ""}${c.room ? ` • Rm ${c.room}` : ""}`;
       return `
         <div class="today-strip__row ${isNow ? "is-current" : ""}">
-          <span><strong>${c.subject}</strong>${evTag} • ${who} • Rm ${c.room}</span>
+          <span>${label}</span>
           <span>${c.time}</span>
         </div>
       `;
@@ -304,21 +374,84 @@ function updateTodayStrip() {
   const secBtn = document.getElementById("tsSectionToggle");
 
   if (!statusEl || !subjEl) return;
-  if (secBtn) secBtn.textContent = `Sec ${activeHomeSection}`;
+  if (secBtn) {
+    secBtn.innerHTML = `
+      <span class="cse-sec-seg ${activeHomeSection === "A" ? "is-active" : ""}">Sec A</span>
+      <span class="cse-sec-seg ${activeHomeSection === "B" ? "is-active" : ""}">Sec B</span>
+    `;
+    secBtn.title = "Switch Section A / B";
+  }
 
   const now = new Date();
   const dayIdx = now.getDay();
   const totalMins = now.getHours() * 60 + now.getMinutes();
   const secPack = CSE_ROCKS_SCHEDULE[activeHomeSection] || CSE_ROCKS_SCHEDULE.A;
-  const todayClasses = (secPack.days[dayIdx] || []).filter((c) => c.eventType !== "Class Cancelled");
 
-  renderExpandedClasses(todayClasses, totalMins);
+  const extraBox = document.getElementById("cseDisplayHighlightBox");
+  if (extraBox) extraBox.remove();
 
-  if (!todayClasses.length) {
+  const displayOverride = getDisplayedOverrideSlot(activeHomeSection, dayIdx, totalMins);
+  const dayOverrides = getDayOverridesForSection(activeHomeSection, dayIdx);
+  const cancelledSlot = dayOverrides.find((r) => r.event_type === "Class Cancelled");
+  const allDayClasses = secPack.days[dayIdx] || [];
+  const activeDayClasses = allDayClasses.filter((c) => c.eventType !== "Class Cancelled");
+
+  renderExpandedClasses(allDayClasses, totalMins);
+
+  if (displayOverride) {
+    const startM = Number(displayOverride.start_m) || 0;
+    const endM = Number(displayOverride.end_m) || startM + 60;
+    const isLiveNow = totalMins >= startM && totalMins < endM;
+    const isBeforeStart = totalMins < startM;
+    const reasonOrHost = displayOverride.conductor || displayOverride.teacher || "";
+    const evType = displayOverride.event_type || "Seminar";
+    const evPrefix =
+      evType === "Seminar" ? "🎤 Seminar" :
+      evType === "Class Cancelled" ? "🚫 Class Cancelled" :
+      evType === "Class Hold" ? "⏸️ Class Hold" :
+      evType === "Extra Class" ? "➕ Extra Class" : `🔄 ${evType}`;
+
+    applySingleStripTheme(evType);
+    if (dotEl) dotEl.className = isLiveNow ? "today-strip__dot" : "today-strip__dot is-upcoming";
+    statusEl.textContent = `${evPrefix} • ${isLiveNow ? "Live Now" : isBeforeStart ? "Scheduled" : "Featured"} • Rm ${displayOverride.room || secPack.baseRoom}`;
+    subjEl.textContent = evType === "Class Cancelled" ? `${displayOverride.subject} Class Cancelled` : displayOverride.subject;
+    if (teacherEl) teacherEl.textContent = `${reasonOrHost ? `${reasonOrHost} • ` : ""}${displayOverride.time_label || ""}`;
+
+    if (isLiveNow) {
+      const elapsed = totalMins - startM;
+      const duration = Math.max(1, endM - startM);
+      const left = Math.max(0, endM - totalMins);
+      const pct = Math.min(100, Math.max(8, Math.round((elapsed / duration) * 100)));
+      if (numEl) numEl.textContent = left >= 60 ? `${Math.floor(left / 60)}h ${left % 60}m` : `${left}`;
+      if (unitEl) unitEl.textContent = left >= 60 ? "left" : "mins left";
+      if (fillEl) fillEl.style.width = `${pct}%`;
+    } else if (isBeforeStart) {
+      const wait = startM - totalMins;
+      if (numEl) numEl.textContent = wait >= 60 ? `${Math.floor(wait / 60)}h ${wait % 60}m` : `${wait}`;
+      if (unitEl) unitEl.textContent = wait >= 60 ? "to start" : "mins to start";
+      if (fillEl) fillEl.style.width = "16%";
+    } else {
+      if (numEl) numEl.textContent = "Live";
+      if (unitEl) unitEl.textContent = "display";
+      if (fillEl) fillEl.style.width = "100%";
+    }
+    return;
+  }
+
+  applySingleStripTheme(null);
+
+  if (!activeDayClasses.length) {
     if (dotEl) dotEl.className = "today-strip__dot is-off";
-    statusEl.textContent = `Off Day • Room ${secPack.baseRoom}`;
-    subjEl.textContent = "No Classes Scheduled Today";
-    if (teacherEl) teacherEl.textContent = "Next schedule starts Sunday at 11:40 AM";
+    if (cancelledSlot) {
+      const reasonTxt = cancelledSlot.conductor ? ` (${cancelledSlot.conductor})` : "";
+      statusEl.textContent = `${cancelledSlot.subject} Class Cancelled${reasonTxt} • Room ${cancelledSlot.room || secPack.baseRoom}`;
+      subjEl.textContent = `${cancelledSlot.subject} Class Cancelled`;
+      if (teacherEl) teacherEl.textContent = `${cancelledSlot.time_label || ""}${reasonTxt}`;
+    } else {
+      statusEl.textContent = `Off Day • Room ${secPack.baseRoom}`;
+      subjEl.textContent = "No Classes Scheduled Today";
+      if (teacherEl) teacherEl.textContent = "Next schedule starts Sunday at 11:40 AM";
+    }
     if (numEl) numEl.textContent = "0";
     if (unitEl) unitEl.textContent = "classes";
     if (fillEl) fillEl.style.width = "0%";
@@ -328,7 +461,7 @@ function updateTodayStrip() {
   let liveCls = null;
   let nextCls = null;
 
-  for (const c of todayClasses) {
+  for (const c of activeDayClasses) {
     if (totalMins >= c.startM && totalMins < c.endM) {
       liveCls = c;
       break;
@@ -368,7 +501,10 @@ function updateTodayStrip() {
     const presenter = nextCls.conductor || nextCls.teacher || "";
 
     if (dotEl) dotEl.className = "today-strip__dot is-upcoming";
-    statusEl.textContent = `${evLabel}Upcoming • Room ${nextCls.room}`;
+    const cancelPrefix = cancelledSlot
+      ? `${cancelledSlot.subject} Class Cancelled${cancelledSlot.conductor ? ` (${cancelledSlot.conductor})` : ""} • `
+      : "";
+    statusEl.textContent = `${cancelPrefix}${evLabel}Upcoming • Room ${nextCls.room}`;
     subjEl.textContent = nextCls.subject;
     if (teacherEl) teacherEl.textContent = `${presenter} • ${nextCls.time}`;
 
@@ -384,9 +520,11 @@ function updateTodayStrip() {
   }
 
   if (dotEl) dotEl.className = "today-strip__dot is-off";
-  statusEl.textContent = `Schedule Completed • Room ${secPack.baseRoom}`;
+  statusEl.textContent = cancelledSlot
+    ? `${cancelledSlot.subject} Class Cancelled${cancelledSlot.conductor ? ` (${cancelledSlot.conductor})` : ""} • Room ${secPack.baseRoom}`
+    : `Schedule Completed • Room ${secPack.baseRoom}`;
   subjEl.textContent = "All Classes Completed Today";
-  if (teacherEl) teacherEl.textContent = `${todayClasses.length} session(s) listed today`;
+  if (teacherEl) teacherEl.textContent = `${activeDayClasses.length} session(s) listed today`;
   if (numEl) numEl.textContent = "Done";
   if (unitEl) unitEl.textContent = "for today";
   if (fillEl) fillEl.style.width = "100%";
@@ -400,23 +538,30 @@ window.toggleTodayScheduleList = function toggleTodayScheduleList() {
 window.toggleHomeRoutineSection = function toggleHomeRoutineSection() {
   activeHomeSection = activeHomeSection === "A" ? "B" : "A";
   localStorage.setItem("cse_rocks_section", activeHomeSection);
+  buildCombinedFeed(loadedNoticesCache, loadedHwCache);
+  renderNoticeTicker();
+  renderExpandedNotices();
   updateTodayStrip();
 };
 
 function applyDbRoutineSlots(dbRoutine) {
-  if (!Array.isArray(dbRoutine) || !dbRoutine.length) return;
+  latestDbRoutineRows = Array.isArray(dbRoutine) ? dbRoutine : [];
+  if (!latestDbRoutineRows.length) return;
 
-  dbRoutine.forEach((slot) => {
+  latestDbRoutineRows.forEach((slot) => {
     const sec = slot.section === "B" ? "B" : "A";
     const d = Number(slot.day_index);
     const evType = slot.event_type || "Regular Class";
     if (!CSE_ROCKS_SCHEDULE[sec].days[d]) CSE_ROCKS_SCHEDULE[sec].days[d] = [];
 
-    if (evType === "Class Replacement" || evType === "Class Cancelled") {
+    if (evType === "Class Replacement" || evType === "Class Hold") {
       CSE_ROCKS_SCHEDULE[sec].days[d] = CSE_ROCKS_SCHEDULE[sec].days[d].filter(
         (item) => !(Number(item.startM) === Number(slot.start_m) && Number(item.endM) === Number(slot.end_m))
       );
-      if (evType === "Class Cancelled") return;
+    } else if (evType === "Class Cancelled") {
+      CSE_ROCKS_SCHEDULE[sec].days[d] = CSE_ROCKS_SCHEDULE[sec].days[d].filter(
+        (item) => !(Number(item.startM) === Number(slot.start_m) && Number(item.endM) === Number(slot.end_m) && item.eventType !== "Class Cancelled")
+      );
     }
 
     CSE_ROCKS_SCHEDULE[sec].days[d].push({
@@ -439,7 +584,9 @@ function applyDbRoutineSlots(dbRoutine) {
 }
 
 async function syncAllLiveData() {
-  buildCombinedFeed(DEFAULT_CSE_NOTICES, DEFAULT_CSE_HOMEWORK);
+  loadedNoticesCache = [...DEFAULT_CSE_NOTICES];
+  loadedHwCache = [...DEFAULT_CSE_HOMEWORK];
+  buildCombinedFeed(loadedNoticesCache, loadedHwCache);
   renderNoticeTicker();
   renderExpandedNotices();
 
@@ -452,9 +599,9 @@ async function syncAllLiveData() {
       sbSelect("routine_slots", "start_m.asc").catch(() => null)
     ]);
 
-    const finalNotices = Array.isArray(dbNotices) && dbNotices.length ? dbNotices : DEFAULT_CSE_NOTICES;
-    const finalHw = Array.isArray(dbHw) && dbHw.length ? dbHw : DEFAULT_CSE_HOMEWORK;
-    buildCombinedFeed(finalNotices, finalHw);
+    loadedNoticesCache = Array.isArray(dbNotices) && dbNotices.length ? dbNotices : DEFAULT_CSE_NOTICES;
+    loadedHwCache = Array.isArray(dbHw) && dbHw.length ? dbHw : DEFAULT_CSE_HOMEWORK;
+    buildCombinedFeed(loadedNoticesCache, loadedHwCache);
     renderNoticeTicker();
     renderExpandedNotices();
 

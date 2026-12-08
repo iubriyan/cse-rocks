@@ -182,6 +182,42 @@
       border-color: #0284c7;
     }
 
+    .adm-slot-picker {
+      background: #ffffff;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 4px;
+    }
+
+    .adm-slot-picker__label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .adm-slot-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .adm-slot-btn:hover,
+    .adm-slot-btn.is-picked {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
     .adm-form {
       display: flex;
       flex-direction: column;
@@ -200,12 +236,45 @@
       }
     }
 
+    .adm-field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
     .adm-field-lbl {
       display: block;
       font-size: 0.74rem;
       font-weight: 700;
       color: #475569;
       margin-bottom: 4px;
+    }
+
+    .adm-field-head .adm-field-lbl {
+      margin-bottom: 0;
+    }
+
+    .adm-mini-tools {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .adm-mini-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .adm-mini-btn:hover {
+      background: #e2e8f0;
     }
 
     .adm-input,
@@ -220,6 +289,11 @@
       background: #ffffff;
       color: #0f172a;
       box-sizing: border-box;
+    }
+
+    .adm-textarea {
+      line-height: 1.55;
+      resize: vertical;
     }
 
     .adm-input:focus,
@@ -278,9 +352,30 @@
       gap: 10px;
     }
 
-    .adm-card.is-urgent {
+    .adm-card.is-urgent,
+    .adm-card.is-cancelled {
       border-color: #fda4af;
       background: #fff1f2;
+    }
+
+    .adm-card.is-hold {
+      border-color: #fdba74;
+      background: #fff7ed;
+    }
+
+    .adm-card.is-seminar {
+      border-color: #c4b5fd;
+      background: #f5f3ff;
+    }
+
+    .adm-card.is-extra {
+      border-color: #6ee7b7;
+      background: #ecfdf5;
+    }
+
+    .adm-card.is-replacement {
+      border-color: #fcd34d;
+      background: #fffbeb;
     }
 
     .adm-card__title {
@@ -293,7 +388,48 @@
       font-size: 0.77rem;
       color: #64748b;
       margin-top: 3px;
-      line-height: 1.45;
+      line-height: 1.5;
+    }
+
+    .adm-mode-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 4px;
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .adm-mode-badge--seminar {
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+
+    .adm-mode-badge--extra {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .adm-mode-badge--replacement {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .adm-mode-badge--hold {
+      background: #ffedd5;
+      color: #9a3412;
+    }
+
+    .adm-mode-badge--cancelled {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .adm-mode-badge--display {
+      background: #dbeafe;
+      color: #1d4ed8;
     }
 
     .adm-actions {
@@ -347,7 +483,7 @@
         <div>
           <p class="adm-hero__tag">DIIT CSE 26th Batch &bull; Live CMS</p>
           <h1 class="adm-hero__title">CSE Rocks Admin Panel</h1>
-          <p class="adm-hero__sub">Manage Notices, Home Work, Notes, Extra Classes &amp; Seminars in real time</p>
+          <p class="adm-hero__sub">Manage Notices, Home Work, Notes, Extra Classes, Class Hold &amp; Seminars</p>
         </div>
         <button type="button" id="lockBtn" class="adm-btn-ghost" style="display:none;" onclick="lockPanel()">Lock</button>
       </div>
@@ -396,16 +532,89 @@
       "SPL Lab": { A: "Poly Bhoumik (PB)", B: "Md. Mushfiqur Rahaman (MMR)" },
       "EEC": { A: "Tanzum Sultana (TS)", B: "Saidur Rahman (SR)" },
       "EEC Lab": { A: "Saidur Rahman (SR)", B: "Saidur Rahman (SR)" },
+      "Physics": { A: "Mubtasim Fuad Opee (MFO)", B: "Md. Parvezur Rahman Mahin (PRM)" },
       "English": { A: "Sabrina Quadir (SQ)", B: "Farjana Parvin (FP)" },
       "Calculus": { A: "Md Zakir Hossain (MZH)", B: "Md. Imran Hossain (MIH)" }
     };
 
+    const BASE_ROUTINE_SLOTS = {
+      A: {
+        0: [
+          { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "SPL", room: "714", teacher: "Poly Bhoumik (PB)" },
+          { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "SPL Lab", room: "714", teacher: "Poly Bhoumik (PB)" },
+          { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Calculus", room: "704", teacher: "Md Zakir Hossain (MZH)" }
+        ],
+        1: [
+          { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Calculus", room: "704", teacher: "Md Zakir Hossain (MZH)" },
+          { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "EEC", room: "704", teacher: "Tanzum Sultana (TS)" },
+          { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "English", room: "704", teacher: "Sabrina Quadir (SQ)" }
+        ],
+        2: [
+          { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Physics", room: "704", teacher: "Mubtasim Fuad Opee (MFO)" },
+          { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "SPL", room: "704", teacher: "Poly Bhoumik (PB)" },
+          { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "EEC Lab", room: "713", teacher: "Saidur Rahman (SR)" }
+        ],
+        3: [
+          { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "English", room: "704", teacher: "Sabrina Quadir (SQ)" },
+          { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "EEC", room: "704", teacher: "Tanzum Sultana (TS)" },
+          { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Physics", room: "704", teacher: "Mubtasim Fuad Opee (MFO)" }
+        ]
+      },
+      B: {
+        0: [
+          { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Physics", room: "706", teacher: "Md. Parvezur Rahman Mahin (PRM)" },
+          { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Calculus", room: "706", teacher: "Md. Imran Hossain (MIH)" },
+          { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "EEC", room: "706", teacher: "Saidur Rahman (SR)" }
+        ],
+        1: [
+          { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "English", room: "706", teacher: "Farjana Parvin (FP)" },
+          { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Calculus", room: "706", teacher: "Md. Imran Hossain (MIH)" },
+          { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "EEC Lab", room: "713", teacher: "Saidur Rahman (SR)" }
+        ],
+        2: [
+          { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "SPL", room: "706", teacher: "Md. Mushfiqur Rahaman (MMR)" },
+          { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "EEC", room: "706", teacher: "Saidur Rahman (SR)" },
+          { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Physics", room: "706", teacher: "Md. Parvezur Rahman Mahin (PRM)" }
+        ],
+        3: [
+          { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "English", room: "706", teacher: "Farjana Parvin (FP)" },
+          { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "SPL", room: "706", teacher: "Md. Mushfiqur Rahaman (MMR)" },
+          { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "SPL Lab", room: "714", teacher: "Md. Mushfiqur Rahaman (MMR)" }
+        ]
+      }
+    };
+
     const SUBJECT_NAMES = Object.keys(SUBJECT_TEACHERS);
+    const HW_CATEGORIES = ["Assignment", "Presentation", "Lab Report", "Quiz", "Class Test", "Other"];
+    const SESSION_MODES = ["Regular Class", "Extra Class", "Seminar", "Class Replacement", "Class Hold", "Class Cancelled"];
     const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
     let currentTab = "notices";
     let recordsCache = [];
     let editTargetId = null;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatMultilineHtml(str) {
+      return escapeHtml(str ?? "").replace(/\r?\n/g, "<br>");
+    }
+
+    function insertTextAtCursor(textareaId, snippet) {
+      const ta = document.getElementById(textareaId);
+      if (!ta) return;
+      const start = ta.selectionStart ?? ta.value.length;
+      const end = ta.selectionEnd ?? ta.value.length;
+      ta.value = ta.value.slice(0, start) + snippet + ta.value.slice(end);
+      ta.focus();
+      const nextPos = start + snippet.length;
+      ta.setSelectionRange(nextPos, nextPos);
+    }
 
     function notify(msg, isError = false) {
       const el = document.getElementById("admAlert");
@@ -469,10 +678,17 @@
       if (subjEl) subjEl.value = subject;
 
       if (teacherInputId && SUBJECT_TEACHERS[subject]) {
-        const secEl = document.getElementById("rtSection");
-        const sec = secEl ? secEl.value : "A";
-        const tEl = document.getElementById(teacherInputId);
-        if (tEl) tEl.value = SUBJECT_TEACHERS[subject][sec] || SUBJECT_TEACHERS[subject].A;
+        const modeEl = document.getElementById("rtEventType");
+        if (!modeEl || modeEl.value !== "Seminar") {
+          const secEl = document.getElementById("rtSection");
+          const sec = secEl ? secEl.value : "A";
+          const tEl = document.getElementById(teacherInputId);
+          if (tEl) tEl.value = SUBJECT_TEACHERS[subject][sec] || SUBJECT_TEACHERS[subject].A;
+        }
+      }
+
+      if (currentTab === "homework") {
+        syncHwDeadlineFromClass();
       }
 
       document.querySelectorAll(".adm-chip").forEach(c => {
@@ -480,16 +696,165 @@
       });
     }
 
-    function syncRoutineSectionTeacher() {
+    function getSlotsForSectionAndDay(sec, dayIdx) {
+      const secMap = BASE_ROUTINE_SLOTS[sec] || BASE_ROUTINE_SLOTS.A;
+      return Array.isArray(secMap[dayIdx]) ? [...secMap[dayIdx]] : [];
+    }
+
+    function syncHwDeadlineFromClass() {
+      const dateVal = document.getElementById("hwDate")?.value;
+      const sec = document.getElementById("hwSection")?.value || "A";
+      const subj = (document.getElementById("hwSubject")?.value || "").trim().toLowerCase();
+      const matchEl = document.getElementById("hwClassMatch");
+      const timeEl = document.getElementById("hwDueTime");
+      if (!dateVal || !timeEl) return;
+
+      const dt = new Date(`${dateVal}T12:00:00`);
+      if (Number.isNaN(dt.getTime())) return;
+      const dayIdx = dt.getDay();
+      const daySlots = getSlotsForSectionAndDay(sec, dayIdx);
+
+      const selectedIdx = matchEl && matchEl.value !== "" ? Number(matchEl.value) : -1;
+      let targetSlot = selectedIdx >= 0 && daySlots[selectedIdx] ? daySlots[selectedIdx] : null;
+
+      if (!targetSlot && subj) {
+        targetSlot = daySlots.find(s =>
+          s.subject.toLowerCase().includes(subj) || subj.includes(s.subject.toLowerCase())
+        ) || null;
+      }
+
+      if (targetSlot) {
+        timeEl.value = minsToHhmm(targetSlot.startM);
+      }
+    }
+
+    function renderQuickRoutinePicker() {
+      const box = document.getElementById("rtQuickPicker");
+      const secEl = document.getElementById("rtSection");
+      const dayEl = document.getElementById("rtDay");
+      const modeEl = document.getElementById("rtEventType");
+      if (!box || !secEl || !dayEl || !modeEl) return;
+
+      const sec = secEl.value;
+      const dayIdx = Number(dayEl.value);
+      const mode = modeEl.value;
+      const slots = getSlotsForSectionAndDay(sec, dayIdx);
+
+      const now = new Date();
+      const isToday = now.getDay() === dayIdx;
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+
+      if (!slots.length) {
+        box.innerHTML = `<span class="adm-slot-picker__label">No base classes on ${DAYS[dayIdx]} (Sec ${sec}). You can still add manually below.</span>`;
+        return;
+      }
+
+      const titleText =
+        mode === "Class Cancelled"
+          ? `One-Click Cancel — Pick a Running/Upcoming Class (${DAYS[dayIdx]}, Sec ${sec}):`
+          : mode === "Class Replacement"
+            ? `One-Click Replace Target — Pick a Class Slot (${DAYS[dayIdx]}, Sec ${sec}):`
+            : mode === "Class Hold"
+              ? `One-Click Hold — Pick a Class Slot to Hold (${DAYS[dayIdx]}, Sec ${sec}):`
+              : `Base Routine Slots (${DAYS[dayIdx]}, Sec ${sec}) — Click to fill time/slot:`;
+
+      box.innerHTML = `
+        <span class="adm-slot-picker__label">${titleText}</span>
+        <div class="adm-chips" style="margin-bottom:0;">
+          ${slots.map((s, idx) => {
+            const stateTag = isToday
+              ? (nowMins >= s.startM && nowMins < s.endM ? " • LIVE" : nowMins < s.startM ? " • UPCOMING" : " • DONE")
+              : "";
+            return `
+              <button type="button" class="adm-slot-btn" data-slot-idx="${idx}" onclick="pickRoutineSlot(${idx})">
+                <strong>${escapeHtml(s.subject)}</strong> (${escapeHtml(s.time)} • Rm ${escapeHtml(s.room)})${stateTag}
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function pickRoutineSlot(slotIdx) {
+      const secEl = document.getElementById("rtSection");
+      const dayEl = document.getElementById("rtDay");
+      const modeEl = document.getElementById("rtEventType");
+      if (!secEl || !dayEl || !modeEl) return;
+
+      const slots = getSlotsForSectionAndDay(secEl.value, Number(dayEl.value));
+      const slot = slots[slotIdx];
+      if (!slot) return;
+
+      document.getElementById("rtStart").value = minsToHhmm(slot.startM);
+      document.getElementById("rtEnd").value = minsToHhmm(slot.endM);
+      document.getElementById("rtRoom").value = slot.room;
+
+      const mode = modeEl.value;
+      if (mode === "Class Cancelled" || mode === "Class Hold") {
+        document.getElementById("rtSubject").value = slot.subject;
+        document.getElementById("rtTeacher").value = slot.teacher;
+      } else if (mode === "Class Replacement") {
+        if (!document.getElementById("rtSubject").value.trim()) {
+          document.getElementById("rtSubject").value = slot.subject;
+        }
+        if (!document.getElementById("rtTeacher").value.trim()) {
+          document.getElementById("rtTeacher").value = slot.teacher;
+        }
+      } else if (mode === "Seminar") {
+        if (!document.getElementById("rtConductor").value.trim()) {
+          document.getElementById("rtConductor").value = slot.teacher;
+        }
+      } else {
+        document.getElementById("rtSubject").value = slot.subject;
+        document.getElementById("rtTeacher").value = slot.teacher;
+      }
+
+      document.querySelectorAll(".adm-slot-btn").forEach(b => {
+        b.classList.toggle("is-picked", Number(b.dataset.slotIdx) === Number(slotIdx));
+      });
+    }
+
+    function syncRoutineModeAndSection() {
+      const modeEl = document.getElementById("rtEventType");
       const subjEl = document.getElementById("rtSubject");
       const secEl = document.getElementById("rtSection");
       const tEl = document.getElementById("rtTeacher");
-      if (!subjEl || !secEl || !tEl) return;
-      const subj = subjEl.value.trim();
-      const sec = secEl.value;
-      if (SUBJECT_TEACHERS[subj]) {
-        tEl.value = SUBJECT_TEACHERS[subj][sec] || SUBJECT_TEACHERS[subj].A;
+      const cEl = document.getElementById("rtConductor");
+      const dispEl = document.getElementById("rtShowInDisplay");
+      const tWrap = document.getElementById("rtTeacherWrap");
+      const cLbl = document.getElementById("rtConductorLbl");
+      if (!modeEl || !tEl || !cEl) return;
+
+      const mode = modeEl.value;
+      const isSeminar = mode === "Seminar";
+      const isOverride = mode !== "Regular Class";
+
+      if (dispEl && !editTargetId) {
+        dispEl.checked = isOverride;
       }
+
+      if (tWrap) tWrap.style.display = isSeminar ? "none" : "block";
+      tEl.required = !isSeminar;
+
+      if (cLbl) {
+        cLbl.textContent = isSeminar
+          ? "Seminar Speaker / Host (Required for Seminar)"
+          : "Reason / Host Note (e.g. due to seminar, due to nu exam)";
+      }
+      cEl.placeholder = isSeminar
+        ? "Who is taking the seminar?"
+        : "e.g. due to seminar, due to nu exam";
+      cEl.required = isSeminar;
+
+      if (!isSeminar && subjEl && secEl) {
+        const subj = subjEl.value.trim();
+        const sec = secEl.value;
+        if (SUBJECT_TEACHERS[subj] && !tEl.value.trim()) {
+          tEl.value = SUBJECT_TEACHERS[subj][sec] || SUBJECT_TEACHERS[subj].A;
+        }
+      }
+
+      renderQuickRoutinePicker();
     }
 
     function toMins(hhmm) {
@@ -518,6 +883,23 @@
       return safeDt.toISOString().slice(0, 16);
     }
 
+    function getSessionBadgeMeta(eventType) {
+      switch (eventType) {
+        case "Seminar":
+          return { icon: "🎤", label: "SEMINAR", cls: "adm-mode-badge--seminar", cardCls: "is-seminar" };
+        case "Extra Class":
+          return { icon: "➕", label: "EXTRA CLASS", cls: "adm-mode-badge--extra", cardCls: "is-extra" };
+        case "Class Replacement":
+          return { icon: "🔄", label: "CLASS CHANGE", cls: "adm-mode-badge--replacement", cardCls: "is-replacement" };
+        case "Class Hold":
+          return { icon: "⏸️", label: "CLASS HOLD", cls: "adm-mode-badge--hold", cardCls: "is-hold" };
+        case "Class Cancelled":
+          return { icon: "🚫", label: "CANCELLED", cls: "adm-mode-badge--cancelled", cardCls: "is-cancelled" };
+        default:
+          return { icon: "📘", label: "REGULAR", cls: "", cardCls: "" };
+      }
+    }
+
     function renderForm(row = null) {
       const panel = document.getElementById("formPanel");
       const isEdit = Boolean(row);
@@ -526,17 +908,33 @@
         panel.innerHTML = `
           <h3 class="adm-panel__title">${isEdit ? "Edit Notice" : "Add New Notice"}</h3>
           <form class="adm-form" onsubmit="submitNotice(event)">
+            <div class="adm-row-2">
+              <div>
+                <label class="adm-field-lbl">Section</label>
+                <select id="nSection" class="adm-select">
+                  <option value="ALL" ${!row || row.section === "ALL" ? "selected" : ""}>Both Sections (A &amp; B)</option>
+                  <option value="A" ${row && row.section === "A" ? "selected" : ""}>Section A Only</option>
+                  <option value="B" ${row && row.section === "B" ? "selected" : ""}>Section B Only</option>
+                </select>
+              </div>
+              <div>
+                <label class="adm-field-lbl">Last Date / Deadline</label>
+                <input type="text" id="nDeadline" class="adm-input" placeholder="e.g. 10 December" value="${escapeHtml(row ? (row.deadline || "") : "")}">
+              </div>
+            </div>
             <div>
               <label class="adm-field-lbl">Notice Title</label>
-              <input type="text" id="nTitle" class="adm-input" placeholder="e.g. Form Fill-up Last Date" value="${row ? row.title : ""}" required>
+              <input type="text" id="nTitle" class="adm-input" placeholder="e.g. Form Fill-up Last Date" value="${escapeHtml(row ? row.title : "")}" required>
             </div>
             <div>
-              <label class="adm-field-lbl">Last Date / Deadline</label>
-              <input type="text" id="nDeadline" class="adm-input" placeholder="e.g. 10 December" value="${row ? (row.deadline || "") : ""}">
-            </div>
-            <div>
-              <label class="adm-field-lbl">Details</label>
-              <textarea id="nBody" rows="3" class="adm-textarea" placeholder="Write notice details..." required>${row ? row.body : ""}</textarea>
+              <div class="adm-field-head">
+                <label class="adm-field-lbl">Details</label>
+                <div class="adm-mini-tools">
+                  <button type="button" class="adm-mini-btn" onclick="insertTextAtCursor('nBody', '\\n')">↵ Break</button>
+                  <button type="button" class="adm-mini-btn" onclick="insertTextAtCursor('nBody', '\\n• ')">• Bullet</button>
+                </div>
+              </div>
+              <textarea id="nBody" rows="4" class="adm-textarea" placeholder="Write notice details... Press Enter for line breaks." required>${escapeHtml(row ? row.body : "")}</textarea>
             </div>
             <div class="adm-checks">
               <label><input type="checkbox" id="nUrgent" ${!row || row.is_urgent ? "checked" : ""}> Urgent (Show First)</label>
@@ -550,6 +948,7 @@
         `;
       } else if (currentTab === "homework") {
         const dueDateVal = row && row.due_iso ? row.due_iso.slice(0, 10) : "";
+        const dueTimeVal = row && row.due_iso && row.due_iso.length >= 16 ? row.due_iso.slice(11, 16) : "14:30";
         const assignedInputVal = toLocalDatetimeInputValue(row ? (row.assigned_at || row.created_at) : null);
 
         panel.innerHTML = `
@@ -560,19 +959,32 @@
           <form class="adm-form" onsubmit="submitHomework(event)">
             <div class="adm-row-2">
               <div>
-                <label class="adm-field-lbl">Category</label>
-                <select id="hwType" class="adm-select">
-                  ${["Assignment", "Presentation", "Lab Report", "Other"].map(t => `<option value="${t}" ${row && row.type === t ? "selected" : ""}>${t}</option>`).join("")}
+                <label class="adm-field-lbl">Section</label>
+                <select id="hwSection" class="adm-select" onchange="syncHwDeadlineFromClass()">
+                  <option value="A" ${row && row.section === "A" ? "selected" : ""}>Section A</option>
+                  <option value="B" ${row && row.section === "B" ? "selected" : ""}>Section B</option>
                 </select>
               </div>
               <div>
-                <label class="adm-field-lbl">Subject</label>
-                <input type="text" id="hwSubject" class="adm-input" placeholder="SPL, EEC, English..." value="${row ? row.subject : ""}" required>
+                <label class="adm-field-lbl">Category</label>
+                <select id="hwType" class="adm-select">
+                  ${HW_CATEGORIES.map(t => `<option value="${t}" ${row && row.type === t ? "selected" : ""}>${t}</option>`).join("")}
+                </select>
               </div>
             </div>
             <div>
-              <label class="adm-field-lbl">Topic / Task Details</label>
-              <input type="text" id="hwTitle" class="adm-input" placeholder="Topic, chapters or instructions" value="${row ? row.title : ""}" required>
+              <label class="adm-field-lbl">Subject</label>
+              <input type="text" id="hwSubject" class="adm-input" placeholder="SPL, EEC, Physics, English..." value="${escapeHtml(row ? row.subject : "")}" oninput="syncHwDeadlineFromClass()" required>
+            </div>
+            <div>
+              <div class="adm-field-head">
+                <label class="adm-field-lbl">Topic / Task Details</label>
+                <div class="adm-mini-tools">
+                  <button type="button" class="adm-mini-btn" onclick="insertTextAtCursor('hwTitle', '\\n')">↵ New Line</button>
+                  <button type="button" class="adm-mini-btn" onclick="insertTextAtCursor('hwTitle', '\\n• ')">• Bullet</button>
+                </div>
+              </div>
+              <textarea id="hwTitle" rows="4" class="adm-textarea" placeholder="Write chapters, questions, syllabus or step-by-step instructions. Use Enter for line breaks..." required>${escapeHtml(row ? row.title : "")}</textarea>
             </div>
             <div class="adm-row-2">
               <div>
@@ -580,8 +992,23 @@
                 <input type="datetime-local" id="hwAssignedAt" class="adm-input" value="${assignedInputVal}" required>
               </div>
               <div>
-                <label class="adm-field-lbl">Due / Submission Date</label>
-                <input type="date" id="hwDate" class="adm-input" value="${dueDateVal}" required>
+                <label class="adm-field-lbl">Submission / Class Date</label>
+                <input type="date" id="hwDate" class="adm-input" value="${dueDateVal}" onchange="syncHwDeadlineFromClass()" required>
+              </div>
+            </div>
+            <div class="adm-row-2">
+              <div>
+                <label class="adm-field-lbl">Match Class Time With (Auto Deadline)</label>
+                <select id="hwClassMatch" class="adm-select" onchange="syncHwDeadlineFromClass()">
+                  <option value="">Auto by Subject (or pick slot)</option>
+                  <option value="0">1st Period (11:40 AM)</option>
+                  <option value="1">2nd Period (12:50 PM / 02:00 PM)</option>
+                  <option value="2">3rd Period (02:30 PM)</option>
+                </select>
+              </div>
+              <div>
+                <label class="adm-field-lbl">Deadline Time (Class Start Time)</label>
+                <input type="time" id="hwDueTime" class="adm-input" value="${dueTimeVal}" required>
               </div>
             </div>
             <div class="adm-checks">
@@ -602,19 +1029,24 @@
           <form class="adm-form" onsubmit="submitNote(event)">
             <div>
               <label class="adm-field-lbl">Subject</label>
-              <input type="text" id="ntSubject" class="adm-input" placeholder="SPL, EEC, Calculus..." value="${row ? row.subject : ""}" required>
+              <input type="text" id="ntSubject" class="adm-input" placeholder="SPL, EEC, Physics, Calculus..." value="${escapeHtml(row ? row.subject : "")}" required>
             </div>
             <div>
               <label class="adm-field-lbl">Note Title</label>
-              <input type="text" id="ntTitle" class="adm-input" placeholder="Lecture / Chapter Title" value="${row ? row.title : ""}" required>
+              <input type="text" id="ntTitle" class="adm-input" placeholder="Lecture / Chapter Title" value="${escapeHtml(row ? row.title : "")}" required>
             </div>
             <div>
-              <label class="adm-field-lbl">Summary</label>
-              <textarea id="ntDesc" rows="2" class="adm-textarea" placeholder="Short description..." required>${row ? row.description : ""}</textarea>
+              <div class="adm-field-head">
+                <label class="adm-field-lbl">Summary</label>
+                <div class="adm-mini-tools">
+                  <button type="button" class="adm-mini-btn" onclick="insertTextAtCursor('ntDesc', '\\n')">↵ Break</button>
+                </div>
+              </div>
+              <textarea id="ntDesc" rows="3" class="adm-textarea" placeholder="Short description with line breaks..." required>${escapeHtml(row ? row.description : "")}</textarea>
             </div>
             <div>
               <label class="adm-field-lbl">Drive / PDF Link (Optional)</label>
-              <input type="url" id="ntUrl" class="adm-input" placeholder="https://..." value="${row ? (row.file_url || "") : ""}">
+              <input type="url" id="ntUrl" class="adm-input" placeholder="https://..." value="${escapeHtml(row ? (row.file_url || "") : "")}">
             </div>
             <div style="display:flex; gap:8px;">
               <button type="submit" class="adm-btn-primary" style="flex:1;">${isEdit ? "Update Note" : "Save Note"}</button>
@@ -625,9 +1057,10 @@
       } else {
         const startVal = row && row.start_m != null ? minsToHhmm(row.start_m) : "11:40";
         const endVal = row && row.end_m != null ? minsToHhmm(row.end_m) : "12:50";
+        const isDispChecked = row ? Boolean(row.show_in_display) : false;
 
         panel.innerHTML = `
-          <h3 class="adm-panel__title">${isEdit ? "Edit Routine / Event" : "Routine, Extra Class & Seminar"}</h3>
+          <h3 class="adm-panel__title">${isEdit ? "Edit Routine / Event" : "Routine, Hold, Extra Class & Seminar"}</h3>
           <div class="adm-chips">
             ${SUBJECT_NAMES.map(s => `<button type="button" class="adm-chip ${row && row.subject === s ? "is-selected" : ""}" data-subj="${s}" onclick="quickPickSubject('${s}', 'rtSubject', 'rtTeacher')">${s}</button>`).join("")}
           </div>
@@ -635,27 +1068,29 @@
             <div class="adm-row-2">
               <div>
                 <label class="adm-field-lbl">Section</label>
-                <select id="rtSection" class="adm-select" onchange="syncRoutineSectionTeacher()">
+                <select id="rtSection" class="adm-select" onchange="syncRoutineModeAndSection()">
                   <option value="A" ${row && row.section === "A" ? "selected" : ""}>Section A</option>
                   <option value="B" ${row && row.section === "B" ? "selected" : ""}>Section B</option>
                 </select>
               </div>
               <div>
                 <label class="adm-field-lbl">Day</label>
-                <select id="rtDay" class="adm-select">
+                <select id="rtDay" class="adm-select" onchange="renderQuickRoutinePicker()">
                   ${DAYS.map((d, idx) => `<option value="${idx}" ${row && Number(row.day_index) === idx ? "selected" : ""}>${d}</option>`).join("")}
                 </select>
               </div>
             </div>
 
             <div>
-              <label class="adm-field-lbl">Session Mode</label>
-              <select id="rtEventType" class="adm-select">
-                ${["Regular Class", "Extra Class", "Seminar", "Class Replacement", "Class Cancelled"].map(m =>
+              <label class="adm-field-lbl">Session Mode (Home Badge)</label>
+              <select id="rtEventType" class="adm-select" onchange="syncRoutineModeAndSection()">
+                ${SESSION_MODES.map(m =>
                   `<option value="${m}" ${row && row.event_type === m ? "selected" : ""}>${m}</option>`
                 ).join("")}
               </select>
             </div>
+
+            <div class="adm-slot-picker" id="rtQuickPicker"></div>
 
             <div class="adm-row-2">
               <div>
@@ -669,24 +1104,34 @@
             </div>
 
             <div>
-              <label class="adm-field-lbl">Subject / Seminar Topic</label>
-              <input type="text" id="rtSubject" class="adm-input" placeholder="e.g. SPL or AI Seminar" value="${row ? row.subject : ""}" required>
+              <label class="adm-field-lbl">Subject / Seminar / Hold Topic</label>
+              <input type="text" id="rtSubject" class="adm-input" placeholder="e.g. EEC Lab, AI Seminar or Class Hold" value="${escapeHtml(row ? row.subject : "")}" required>
             </div>
 
             <div class="adm-row-2">
-              <div>
+              <div id="rtTeacherWrap">
                 <label class="adm-field-lbl">Teacher / Faculty</label>
-                <input type="text" id="rtTeacher" class="adm-input" placeholder="Auto-filled on subject click" value="${row ? (row.teacher || "") : ""}" required>
+                <input type="text" id="rtTeacher" class="adm-input" placeholder="Auto-filled on subject click" value="${escapeHtml(row ? (row.teacher || "") : "")}">
               </div>
               <div>
-                <label class="adm-field-lbl">Seminar / Extra Host (Optional)</label>
-                <input type="text" id="rtConductor" class="adm-input" placeholder="Who is taking seminar/extra?" value="${row ? (row.conductor || "") : ""}">
+                <div class="adm-field-head">
+                  <label class="adm-field-lbl" id="rtConductorLbl">Reason / Host Note</label>
+                  <div class="adm-mini-tools">
+                    <button type="button" class="adm-mini-btn" onclick="document.getElementById('rtConductor').value='due to seminar'">due to seminar</button>
+                    <button type="button" class="adm-mini-btn" onclick="document.getElementById('rtConductor').value='due to nu exam'">due to nu exam</button>
+                  </div>
+                </div>
+                <input type="text" id="rtConductor" class="adm-input" placeholder="e.g. due to seminar, due to nu exam" value="${escapeHtml(row ? (row.conductor || "") : "")}">
               </div>
             </div>
 
             <div>
               <label class="adm-field-lbl">Room Number</label>
-              <input type="text" id="rtRoom" class="adm-input" placeholder="e.g. 704, 714, Seminar Hall" value="${row ? row.room : "704"}" required>
+              <input type="text" id="rtRoom" class="adm-input" placeholder="e.g. 704, 714, Seminar Hall" value="${escapeHtml(row ? row.room : "704")}" required>
+            </div>
+
+            <div class="adm-checks">
+              <label><input type="checkbox" id="rtShowInDisplay" ${isDispChecked ? "checked" : ""}> Show In Display (Highlight on Top Home Banner)</label>
             </div>
 
             <div style="display:flex; gap:8px;">
@@ -695,12 +1140,15 @@
             </div>
           </form>
         `;
+        syncRoutineModeAndSection();
       }
     }
 
     async function submitNotice(e) {
       e.preventDefault();
+      const secVal = document.getElementById("nSection")?.value || "ALL";
       const payload = {
+        section: secVal,
         title: document.getElementById("nTitle").value.trim(),
         deadline: document.getElementById("nDeadline").value.trim(),
         body: document.getElementById("nBody").value.trim(),
@@ -719,14 +1167,20 @@
     async function submitHomework(e) {
       e.preventDefault();
       const dateVal = document.getElementById("hwDate").value;
+      const dueTimeVal = document.getElementById("hwDueTime")?.value || "14:30";
       const assignedRaw = document.getElementById("hwAssignedAt").value;
       const [yy, mm, dd] = dateVal.split("-");
+      const [hh, min] = dueTimeVal.split(":").map(Number);
+      const timeSuffix = `${String(hh || 0).padStart(2, "0")}:${String(min || 0).padStart(2, "0")}:00`;
+      const time12 = to12h(`${String(hh || 0).padStart(2, "0")}:${String(min || 0).padStart(2, "0")}`);
+
       const payload = {
+        section: document.getElementById("hwSection").value,
         type: document.getElementById("hwType").value,
         subject: document.getElementById("hwSubject").value.trim(),
         title: document.getElementById("hwTitle").value.trim(),
-        date_label: `${parseInt(dd, 10)}.${parseInt(mm, 10)}.${yy.slice(-2)}`,
-        due_iso: `${dateVal}T23:59:59`,
+        date_label: `${parseInt(dd, 10)}.${parseInt(mm, 10)}.${yy.slice(-2)} (${time12})`,
+        due_iso: `${dateVal}T${timeSuffix}`,
         assigned_at: assignedRaw ? new Date(assignedRaw).toISOString() : new Date().toISOString(),
         show_in_ticker: document.getElementById("hwTicker").checked
       };
@@ -760,17 +1214,23 @@
       e.preventDefault();
       const sTime = document.getElementById("rtStart").value;
       const eTime = document.getElementById("rtEnd").value;
+      const mode = document.getElementById("rtEventType").value;
+      const conductorVal = document.getElementById("rtConductor").value.trim();
+      const teacherVal = document.getElementById("rtTeacher").value.trim();
+      const showInDisplay = Boolean(document.getElementById("rtShowInDisplay")?.checked);
+
       const payload = {
         section: document.getElementById("rtSection").value,
         day_index: Number(document.getElementById("rtDay").value),
-        event_type: document.getElementById("rtEventType").value,
+        event_type: mode,
         start_m: toMins(sTime),
         end_m: toMins(eTime),
         time_label: `${to12h(sTime)} - ${to12h(eTime)}`,
         subject: document.getElementById("rtSubject").value.trim(),
-        teacher: document.getElementById("rtTeacher").value.trim(),
-        conductor: document.getElementById("rtConductor").value.trim(),
-        room: document.getElementById("rtRoom").value.trim()
+        teacher: mode === "Seminar" ? (conductorVal || teacherVal || "Seminar") : (teacherVal || conductorVal || ""),
+        conductor: conductorVal,
+        room: document.getElementById("rtRoom").value.trim(),
+        show_in_display: showInDisplay
       };
       try {
         if (editTargetId) await sbUpdate("routine_slots", editTargetId, payload);
@@ -810,16 +1270,41 @@
           return;
         }
         box.innerHTML = recordsCache.map(r => {
-          const title = currentTab === "routine_slots"
-            ? `Sec ${r.section} &bull; ${DAYS[r.day_index]} &mdash; ${r.subject}`
-            : r.title;
-          const meta = currentTab === "routine_slots"
-            ? `${r.event_type || "Regular Class"} &bull; ${r.time_label} &bull; Room ${r.room} &bull; ${r.conductor || r.teacher || ""}`
-            : `${r.deadline ? `Deadline: ${r.deadline} &bull; ` : ""}${r.date_label || r.subject || ""}`;
+          if (currentTab === "routine_slots") {
+            const evType = r.event_type || "Regular Class";
+            const badge = getSessionBadgeMeta(evType);
+            const reasonOrHost = r.conductor || r.teacher || "";
+            const dispBadge = r.show_in_display
+              ? `<span class="adm-mode-badge adm-mode-badge--display">📺 IN DISPLAY</span>`
+              : "";
+            return `
+              <div class="adm-card ${badge.cardCls}">
+                <div>
+                  <div class="adm-card__title">
+                    <span class="adm-mode-badge ${badge.cls}">${badge.icon} ${badge.label}</span>
+                    ${dispBadge}
+                    Sec ${escapeHtml(r.section)} &bull; ${escapeHtml(DAYS[r.day_index] || "")} &mdash; ${escapeHtml(r.subject)}
+                  </div>
+                  <div class="adm-card__meta">${escapeHtml(r.time_label)} &bull; Room ${escapeHtml(r.room)}${reasonOrHost ? ` &bull; ${escapeHtml(reasonOrHost)}` : ""}</div>
+                </div>
+                <div class="adm-actions">
+                  <button type="button" class="adm-edit" onclick="beginEdit('${r.id}')">Edit</button>
+                  <button type="button" class="adm-del" onclick="deleteItem('${r.id}')">Delete</button>
+                </div>
+              </div>
+            `;
+          }
+
+          const titleText = formatMultilineHtml(r.title);
+          const extraDesc = currentTab === "notices" && r.body ? `<div style="margin-top:4px; color:#334155;">${formatMultilineHtml(r.body)}</div>` : "";
+          const secPrefix = r.section && r.section !== "ALL" ? `Sec ${escapeHtml(r.section)} &bull; ` : "";
+          const meta = `${secPrefix}${r.deadline ? `Deadline: ${escapeHtml(r.deadline)} &bull; ` : ""}${escapeHtml(r.date_label || r.subject || "")}`;
+
           return `
             <div class="adm-card ${r.is_urgent ? "is-urgent" : ""}">
               <div>
-                <div class="adm-card__title">${title}</div>
+                <div class="adm-card__title">${titleText}</div>
+                ${extraDesc}
                 <div class="adm-card__meta">${meta}</div>
               </div>
               <div class="adm-actions">
@@ -830,7 +1315,7 @@
           `;
         }).join("");
       } catch (err) {
-        box.innerHTML = `<p style="color:#b91c1c; font-size:0.84rem;">${err.message}</p>`;
+        box.innerHTML = `<p style="color:#b91c1c; font-size:0.84rem;">${escapeHtml(err.message)}</p>`;
       }
     }
 
