@@ -26,10 +26,10 @@
     href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
-    <link rel="icon" type="image/png" sizes="192x192" href="https://cserocks.riyan.bd/templates/favicon.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="https://cserocks.riyan.bd/templates/favicon.png">
-  <link rel="shortcut icon" href="https://cserocks.riyan.bd/templates/favicon.png">
-  <link rel="apple-touch-icon" href="https://cserocks.riyan.bd/templates/favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://cserocks.riyan.bd/templates/favicon.png?v=3">
+  <link rel="icon" type="image/png" sizes="48x48" href="https://cserocks.riyan.bd/templates/favicon.png?v=3">
+  <link rel="shortcut icon" href="https://cserocks.riyan.bd/templates/favicon.png?v=3">
+  <link rel="apple-touch-icon" href="https://cserocks.riyan.bd/templates/favicon.png?v=3">
 
   <!-- ফোল্ডার স্ট্রাকচারের সঠিক CSS লিংকসমূহ -->
   <link rel="stylesheet" href="css/global.css">
@@ -45,15 +45,18 @@
   <meta property="og:title" content="CSE Rocks — DIIT CSE 26th Batch | Riyan (Iftekhar Uddin Bhuiyan)">
   <meta property="og:description"
     content="CSE Rocks — Unofficial student portal for DIIT CSE 26th Batch, class routine, cover page maker, notes, syllabus & NU questions by Riyan.">
-  <meta property="og:image" content="https://cserocks.riyan.bd/templates/cse-rocks-og.jpg">
-
+  <meta property="og:image" content="https://cserocks.riyan.bd/templates/cse-rocks-og.png?v=3">
+  <meta property="og:image:secure_url" content="https://cserocks.riyan.bd/templates/cse-rocks-og.png?v=3">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <!-- Twitter Card Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="CSE Rocks — DIIT CSE 26th Batch | Riyan (Iftekhar Uddin Bhuiyan)">
   <meta name="twitter:description"
     content="CSE Rocks — DIIT CSE 26th Batch Unofficial student portal, class routine, and cover page maker by Riyan.">
- <meta name="twitter:image" content="https://cserocks.riyan.bd/templates/cse-rocks-og.jpg">
+  <meta name="twitter:image" content="https://cserocks.riyan.bd/templates/cse-rocks-og.png?v=3">
 
   <!-- Structured Data for Search Engines -->
   <script type="application/ld+json">
@@ -117,7 +120,7 @@
           </div>
         </div>
 
-       <div class="today-notice-bar" id="todayNoticeBar" role="button" tabindex="0"
+        <div class="today-notice-bar" id="todayNoticeBar" role="button" tabindex="0"
           aria-expanded="false" onclick="toggleNoticeBoardExpand()"
           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleNoticeBoardExpand();}">
           <div class="today-notice-bar__top">
@@ -334,14 +337,12 @@
     </div>
   </div>
 
-  <!-- E-Library Verification Popup Modal (Redesigned & Premium) -->
+  <!-- E-Library Verification Popup Modal -->
   <div id="elibAuthModal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 99999; align-items: center; justify-content: center; padding: 16px; animation: fadeInModal 0.3s ease;">
     <div style="background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%); width: 100%; max-width: 440px; border-radius: 28px; padding: 32px 28px; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.3); position: relative; border: 1.5px solid rgba(226, 232, 240, 0.9); box-sizing: border-box;">
 
-      <!-- Close Button -->
       <button type="button" onclick="closeAuthModal()" style="position: absolute; top: 18px; right: 18px; background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%; font-weight: 800; cursor: pointer; color: #475569; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; transition: all 0.2s;" onmouseover="this.style.background='#e2e8f0';this.style.color='#0f172a'" onmouseout="this.style.background='#f1f5f9';this.style.color='#475569'">&times;</button>
 
-      <!-- Header -->
       <div style="text-align: center; margin-bottom: 24px;">
         <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 12px; box-shadow: 0 8px 20px rgba(2, 132, 199, 0.15);">
           🔐
@@ -350,7 +351,6 @@
         <p style="margin: 0; font-size: 0.84rem; color: #64748b; font-weight: 500;">Verify your Student ID &amp; Edu Mail to access.</p>
       </div>
 
-      <!-- Form -->
       <form id="elibAuthForm" onsubmit="verifyAndAccessLibrary(event)" style="display: flex; flex-direction: column; gap: 14px;">
         <div>
           <label style="display: block; font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 5px; letter-spacing: 0.01em;">Full Name</label>
@@ -374,7 +374,6 @@
         </button>
       </form>
 
-      <!-- Help Link -->
       <div style="margin-top: 20px; text-align: center; border-top: 1px dashed #e2e8f0; padding-top: 16px;">
         <a href="https://wa.me/8801882192070?text=Hi,%20I%20am%20facing%20issues%20accessing%20the%20E-Library.%20Please%20help." target="_blank" style="font-size: 0.82rem; font-weight: 700; color: #16a34a; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
           💬 Need Help? Click Here (WhatsApp)
@@ -482,17 +481,17 @@
       { roll: "260077", name: "MST. LOTA MONY", email: "mst260077@diit.edu.bd" }
     ];
 
-    const EXPIRY_TIME_MS = 10 * 60 * 1000; // ১০ মিনিট সময়সীমা
+    const EXPIRY_TIME_MS = 10 * 60 * 1000;
 
     function checkElibAccess() {
-      const verifiedTime = localStorage.getItem('super_diitian_elib_time');
+      const verifiedTime = localStorage.getItem('cse_rocks_elib_time');
       const currentTime = new Date().getTime();
 
       if (verifiedTime && (currentTime - parseInt(verifiedTime)) < EXPIRY_TIME_MS) {
-        localStorage.setItem('super_diitian_elib_time', currentTime.toString());
+        localStorage.setItem('cse_rocks_elib_time', currentTime.toString());
         window.location.href = 'pages/elibrary.html';
       } else {
-        localStorage.removeItem('super_diitian_elib_time');
+        localStorage.removeItem('cse_rocks_elib_time');
         const modal = document.getElementById('elibAuthModal');
         if (modal) modal.style.display = 'flex';
       }
@@ -535,11 +534,11 @@
       })
       .then(res => res.text())
       .then(data => {
-        localStorage.setItem('super_diitian_elib_time', new Date().getTime().toString());
+        localStorage.setItem('cse_rocks_elib_time', new Date().getTime().toString());
         window.location.href = 'pages/elibrary.html';
       })
       .catch(err => {
-        localStorage.setItem('super_diitian_elib_time', new Date().getTime().toString());
+        localStorage.setItem('cse_rocks_elib_time', new Date().getTime().toString());
         window.location.href = 'pages/elibrary.html';
       });
     }
