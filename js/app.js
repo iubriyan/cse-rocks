@@ -221,6 +221,13 @@ function ensureTickerKeyframes() {
       padding-right: 52px;
       flex-shrink: 0;
     }
+    .cse-right-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
     .today-strip__sec-btn {
       display: inline-flex;
       align-items: center;
@@ -249,6 +256,26 @@ function ensureTickerKeyframes() {
     }
   `;
   document.head.appendChild(style);
+}
+
+function positionSectionToggleTopRight() {
+  ensureTickerKeyframes();
+  const secBtn = document.getElementById("tsSectionToggle");
+  const numEl = document.getElementById("tsTimerNum");
+  if (!secBtn || !numEl) return;
+
+  const timerBox = numEl.closest(".today-strip__timer") || numEl.parentElement;
+  if (!timerBox) return;
+
+  let stackWrap = document.getElementById("cseRightColumnStack");
+  if (!stackWrap) {
+    stackWrap = document.createElement("div");
+    stackWrap.id = "cseRightColumnStack";
+    stackWrap.className = "cse-right-stack";
+    timerBox.parentNode.insertBefore(stackWrap, timerBox);
+    stackWrap.appendChild(secBtn);
+    stackWrap.appendChild(timerBox);
+  }
 }
 
 function restartTickerAnimation(track, fullText) {
@@ -364,6 +391,8 @@ function renderExpandedClasses(classes, totalMins) {
 }
 
 function updateTodayStrip() {
+  positionSectionToggleTopRight();
+
   const dotEl = document.getElementById("tsLiveDot");
   const statusEl = document.getElementById("tsStatusLine");
   const subjEl = document.getElementById("tsSubjectTitle");
